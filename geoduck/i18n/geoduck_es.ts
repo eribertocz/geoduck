@@ -386,16 +386,6 @@
             <translation>empieza por</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/browse.py" line="39" />
-            <source>is null</source>
-            <translation>es nulo</translation>
-        </message>
-        <message>
-            <location filename="../../geoduck/domain/browse.py" line="40" />
-            <source>is not null</source>
-            <translation>no es nulo</translation>
-        </message>
-        <message>
             <location filename="../../geoduck/domain/browse.py" line="353" />
             <source>No rows</source>
             <translation>Sin filas</translation>
@@ -608,98 +598,63 @@
             <translation>Los otros {0} archivos siguen a «Archivos → GeoDuck»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="329" />
-            <location filename="../../geoduck/domain/filters.py" line="281" />
-            <location filename="../../geoduck/domain/filters.py" line="182" />
-            <source>empty</source>
-            <translation>vacío</translation>
-        </message>
-        <message>
-            <location filename="../../geoduck/domain/filters.py" line="341" />
-            <location filename="../../geoduck/domain/filters.py" line="281" />
-            <location filename="../../geoduck/domain/filters.py" line="185" />
-            <source>not empty</source>
-            <translation>no vacío</translation>
-        </message>
-        <message>
-            <location filename="../../geoduck/domain/filters.py" line="111" />
+            <location filename="../../geoduck/domain/filters.py" line="106" />
             <source>A quote is not closed</source>
             <translation>Falta cerrar una comilla</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="113" />
+            <location filename="../../geoduck/domain/filters.py" line="108" />
             <source>A «(» is not closed</source>
             <translation>Falta cerrar un «(»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="158" />
+            <location filename="../../geoduck/domain/filters.py" line="153" />
             <source>Each part joined with AND or OR must start with an operator (=, &gt;, IN, LIKE…)</source>
             <translation>Cada parte unida con AND u OR debe empezar con un operador (=, &gt;, IN, LIKE…)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="310" />
+            <location filename="../../geoduck/domain/filters.py" line="298" />
             <source>An empty cell has no value to compare</source>
             <translation>Una celda vacía no tiene valor para comparar</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="320" />
+            <location filename="../../geoduck/domain/filters.py" line="308" />
             <source>An empty cell has no text to look for</source>
             <translation>Una celda vacía no tiene texto que buscar</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="366" />
-            <location filename="../../geoduck/domain/filters.py" line="303" />
-            <source> and </source>
-            <translation> y </translation>
-        </message>
-        <message>
-            <location filename="../../geoduck/domain/filters.py" line="192" />
+            <location filename="../../geoduck/domain/filters.py" line="179" />
             <source>The regular expression is empty</source>
             <translation>La expresión regular está vacía</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="211" />
+            <location filename="../../geoduck/domain/filters.py" line="198" />
             <source>{0} contains «{1}»</source>
             <translation>{0} contiene «{1}»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="285" />
+            <location filename="../../geoduck/domain/filters.py" line="273" />
             <source>Choose cells of one column</source>
             <translation>Elige celdas de una sola columna</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="169" />
-            <location filename="../../geoduck/domain/filters.py" line="163" />
+            <location filename="../../geoduck/domain/filters.py" line="164" />
+            <location filename="../../geoduck/domain/filters.py" line="158" />
             <source>A value is missing after «{}»</source>
             <translation>Falta un valor después de «{}»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="184" />
-            <source>{}: empty</source>
-            <translation>{}: vacío</translation>
-        </message>
-        <message>
-            <location filename="../../geoduck/domain/filters.py" line="187" />
-            <source>{}: not empty</source>
-            <translation>{}: no vacío</translation>
-        </message>
-        <message>
-            <location filename="../../geoduck/domain/filters.py" line="100" />
+            <location filename="../../geoduck/domain/filters.py" line="95" />
             <source>Only one condition: without «;»</source>
             <translation>Una sola condición: sin «;»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="303" />
-            <source>not ({})</source>
-            <translation>no ({})</translation>
-        </message>
-        <message>
-            <location filename="../../geoduck/domain/filters.py" line="102" />
+            <location filename="../../geoduck/domain/filters.py" line="97" />
             <source>Comments are not allowed in a filter</source>
             <translation>Un filtro no admite comentarios</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="108" />
+            <location filename="../../geoduck/domain/filters.py" line="103" />
             <source>A «)» has no «(»</source>
             <translation>Hay un «)» sin su «(»</translation>
         </message>
@@ -2295,7 +2250,7 @@
             <translation>Reparación cancelada</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/validity.py" line="207" />
+            <location filename="../../geoduck/qgis_bridge/validity.py" line="208" />
             <source>{0} (repaired)</source>
             <translation>{0} (reparada)</translation>
         </message>

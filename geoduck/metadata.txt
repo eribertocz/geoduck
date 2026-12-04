@@ -17,7 +17,7 @@ about[es]=GeoDuck lleva DuckDB a QGIS: consultas SQL y capas que van y vuelven e
     DEPENDENCIAS EXTERNAS (no incluidas en el complemento): los paquetes de Python «duckdb» (>= 1.5.4) y «pyarrow», instalados en el Python de QGIS. Use «Diagnóstico del entorno» en GeoDuck para comprobarlos; muestra el comando exacto para instalar duckdb. La extensión DuckDB «spatial» es opcional.
 version=0.12.0a1
 author=eribertocz
-email=TO_BE_DEFINED
+email=eribertocz@gmail.com
 changelog=0.12.0a1 (Reliability)
     - If DuckDB crashes, GeoDuck explains it and "Restart GeoDuck" opens your databases again; "Copy the error" to report it.
     - Asks before deleting data (DROP, TRUNCATE, DELETE or UPDATE without WHERE) and before installing an extension that is not official DuckDB.
