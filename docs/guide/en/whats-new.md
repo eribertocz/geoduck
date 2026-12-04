@@ -1,0 +1,28 @@
+# What's new
+
+## 0.12.0a1
+
+- **If DuckDB crashes**, GeoDuck explains it and "Restart GeoDuck" opens your databases again.
+- **Asks before deleting data** written in the editor (`DROP`, `TRUNCATE`, `DELETE` or `UPDATE` without
+  `WHERE`) and before installing an extension that is not official DuckDB.
+- **Recent databases** on the start page and in **+ › Open recent**: one click and you are back at work.
+- **Unsaved queries are not lost** when QGIS closes: they come back with ● next time.
+- **Nothing of GeoDuck stays in the temporary folder**, not even if QGIS closed suddenly.
+- **If DuckDB is missing**, Diagnostics shows the exact command to install it.
+- **Tested on Windows 11** with QGIS 4.2.3.
+
+## 0.11.0a1
+
+- **Spatial index** from a table's right-click menu.
+- **The spatial extension is loaded** at start.
+- **Connected layers that are never orphaned**: when a project opens, GeoDuck starts and opens its databases.
+- **Engine errors as they are**, with their fix when there is one.
+- **Export with progress** and cancel without half-written files.
+- Faster: catalog in parts, Connected layers and an interface without pauses.
+- **Ctrl+Enter runs everything** (or the selection); **Ctrl+Shift+Enter**, the marked statement.
+- **Copy the whole result** from Export ▾ (TSV or CSV) and **Filter ▸** with more conditions on right-click.
+- **DuckDB 1.5.4 or later.**
+- **A button on the map** while the window is minimized: one click and GeoDuck is back.
+- **Refined logo** and new icons.
+- **Delete a table or view** from the explorer's right-click menu.
+- This guide, inside the plugin.

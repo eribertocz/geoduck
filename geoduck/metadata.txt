@@ -1,0 +1,72 @@
+[general]
+name=GeoDuck
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=DuckDB in QGIS: spatial SQL and layers in both directions.
+description[es]=DuckDB en QGIS: SQL espacial y capas en los dos sentidos.
+about=GeoDuck brings DuckDB to QGIS: SQL queries and layers that go back and forth between QGIS and DuckDB.
+
+    STATUS: Alpha (0.12.0a1, Reliability). It may have bugs and change without notice; try it with copies of your data.
+
+    EXTERNAL DEPENDENCIES (not included in the plugin): the Python packages "duckdb" (>= 1.5.4) and "pyarrow", installed in the QGIS Python. Use "Environment diagnostics" in GeoDuck to check them; it shows the exact command to install duckdb. The DuckDB "spatial" extension is optional.
+about[es]=GeoDuck lleva DuckDB a QGIS: consultas SQL y capas que van y vuelven entre QGIS y DuckDB.
+
+    ESTADO: Alpha (0.12.0a1, Fiabilidad). Puede tener errores y cambiar sin aviso; pruébelo con copias de sus datos.
+
+    DEPENDENCIAS EXTERNAS (no incluidas en el complemento): los paquetes de Python «duckdb» (>= 1.5.4) y «pyarrow», instalados en el Python de QGIS. Use «Diagnóstico del entorno» en GeoDuck para comprobarlos; muestra el comando exacto para instalar duckdb. La extensión DuckDB «spatial» es opcional.
+version=0.12.0a1
+author=eribertocz
+email=TO_BE_DEFINED
+changelog=0.12.0a1 (Reliability)
+    - If DuckDB crashes, GeoDuck explains it and "Restart GeoDuck" opens your databases again; "Copy the error" to report it.
+    - Asks before deleting data (DROP, TRUNCATE, DELETE or UPDATE without WHERE) and before installing an extension that is not official DuckDB.
+    - Recent databases on the start page and in "+ > Open recent".
+    - Unsaved queries come back with a dot the next time QGIS opens.
+    - If DuckDB is missing, Diagnostics shows the exact command to install it; GeoDuck never runs it.
+    - Windows: a database open in another program is recognized in any Windows language; the editor no longer mixes line endings; dropped file paths use backslashes.
+    - Nothing of GeoDuck stays in the temporary folder, even if QGIS closed suddenly.
+    - Tested on Windows 11 with QGIS 4.2.3 (OSGeo4W).
+    0.11.0a1 (Performance)
+    - Tables and results of any size with continuous scrolling; an expensive query is saved once and scrolling, sorting, filtering or exporting never re-run it.
+    - Faster Connected layers that are never orphaned: when a project opens, GeoDuck starts and opens their databases.
+    - Spatial index from a table's right-click menu. The spatial extension is loaded at start.
+    - Export with progress and "Cancel" without half-written files; cancelling always finishes (also with DuckDB 2.0).
+    - Engine errors shown as they are, with their fix when there is one.
+    - User guide inside the plugin (F1, "?"), also offline.
+    - Benchmark and 1-hour stress test without failures; CI compares the performance of every change.
+    - Ctrl+Enter runs everything (or the selection); Ctrl+Shift+Enter, the statement at the cursor.
+    - "Export" also copies the whole result to the clipboard (TSV or CSV); right-click with "Filter" (11 conditions), "Copy" and "Copy with headers".
+    - Delete a table or view from the explorer's right-click menu, with a warning about Connected layers.
+    - Requires DuckDB 1.5.4 or later.
+    0.10.0a1 (Workspace Pro)
+    - New interface, in its own window or as a panel: sidebar with Recent, favorites and Databases; table and query tabs; Ctrl+K to find any table or action; light and dark themes following QGIS.
+    - Table tab: tables of millions of rows in pages, sorting, filters as chips, search, row detail, "Structure" and "View SQL".
+    - Query tab: run a statement, the selection or everything; messages with the error line; open and save .sql files; recovery copy.
+    - "Load into QGIS": Copy or Connected in one click, with more options for geometries, WKB/WKT columns, reprojection and splitting by type.
+    - Drag in both directions: QGIS layers onto a database and GeoDuck tables onto the map or the Layers panel.
+    0.9.0a1 (QGIS to DuckDB)
+    - "Send to DuckDB..." in the vector layer menu and "Import QGIS layers..." in "+": copies one or more layers (or their selection) to DuckDB tables with geometry and CRS, in a single transaction.
+    - Progress with "Cancel" and a final notice with "Open" and "Undo".
+    0.8.0a1 (Notebook and SQL Professional)
+    - SQL cells with their own database and result; export results to CSV or Parquet (GeoParquet).
+    - Autocompletion of databases, tables, columns and functions; interface in English and Spanish following QGIS.
+    0.6.0a1 (Workspace UX and Spatial Confidence)
+    - GeoDuck in its own window or docked as a panel; explorer with search; typed results; several geometry columns, WKB/WKT and correct CRS.
+    0.4.0a1 (QGIS Bridge)
+    - "Load into QGIS" as an in-memory copy, a fast copy or a layer connected to DuckDB, with on-demand reading and atomic editing.
+    0.3.0a1 (SQL Execution)
+    - SQL editor with multi-statement scripts, bounded previews and transactions.
+    0.2.0a1 (Connections)
+    - Open or create DuckDB databases, catalog explorer, ATTACH/DETACH and transactions.
+    0.1.0a1 (Foundation)
+    - Dockable panel for QGIS 3 and 4, environment diagnostics and an in-memory DuckDB session.
+tags=duckdb,sql,database,arrow,memory layer,geopackage,editing
+homepage=https://github.com/eribertocz/geoduck
+tracker=https://github.com/eribertocz/geoduck/issues
+repository=https://github.com/eribertocz/geoduck
+category=Database
+icon=resources/icon.svg
+experimental=True
+deprecated=False
+hasProcessingProvider=no

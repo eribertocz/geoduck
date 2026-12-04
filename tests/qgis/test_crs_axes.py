@@ -1,0 +1,271 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""G4/E2: CRS, axis order and reprojection (AT-SPA-003; spatial-spec §4, §8 AX-1..AX-5, §10).
+
+Reference point `POINT(-68.15 -16.5)` (The Paz). Tolerances: 1e-9 in degrees, 0.01 m in metres. Each test
+checks coordinates **and** CRS. Tests that need `spatial` are skipped if the extension is not installed on
+the machine (GeoDuck does not install it on its own).
+"""
+
+from __future__ import annotations
+
+import duckdb
+import pytest
+from qgis.core import (
+    QgsCoordinateReferenceSystem,
+    QgsCoordinateTransform,
+    QgsPointXY,
+    QgsProject,
+)
+
+from geoduck.app.events import (
+    LoadFailed,
+    LoadFinished,
+    SpatialActivated,
+    StatementFinished,
+)
+from geoduck.domain.load import LoadMode, LoadRequest
+from geoduck.domain.session import SessionState
+from geoduck.domain.sql import RunScope
+from geoduck.engine.probe import probe_spatial
+from geoduck.infra.diagnostics import _check_spatial
+from tests.qgis.conftest import wait_for
+from tests.qgis.test_multi_geometry import TIMEOUT, Session
+
+pytestmark = pytest.mark.qgis
+
+LON, LAT = -68.15, -16.5
+UTM = (590716.04, 8175564.99)
+POINT = f"'POINT({LON} {LAT})'"
+COPIES = [LoadMode.MEMORY, LoadMode.SNAPSHOT]
+
+
+def _spatial_available() -> bool:
+    con = duckdb.connect()
+    try:
+        con.execute("LOAD spatial")
+        return True
+    except duckdb.Error:
+        return False
+    finally:
+        con.close()
+
+
+needs_spatial = pytest.mark.skipif(not _spatial_available(), reason="spatial extension not installed here")
+
+
+@pytest.fixture
+def session(qgis_app):
+    s = Session()
+    yield s
+    s.close()
+    QgsProject.instance().removeAllMapLayers()
+
+
+def only_layer():
+    layers = list(QgsProject.instance().mapLayers().values())
+    assert len(layers) == 1
+    return layers[0]
+
+
+def point_of(layer):
+    feats = list(layer.getFeatures())
+    assert len(feats) == 1
+    return feats[0].geometry().asPoint()
+
+
+def to_utm(crs, p):
+    tr = QgsCoordinateTransform(crs, QgsCoordinateReferenceSystem("EPSG:32719"), QgsProject.instance())
+    return tr.transform(QgsPointXY(p))
+
+
+def assert_lapaz_degrees(layer, authid):
+    assert layer.crs().authid() == authid
+    p = point_of(layer)
+    assert p.x() == pytest.approx(LON, abs=1e-9) and p.y() == pytest.approx(LAT, abs=1e-9)
+    return p
+
+
+def activate(session):
+    session.coordinator.activate_spatial(install=False)
+    assert wait_for(lambda: any(isinstance(e, SpatialActivated) for e in session.events), TIMEOUT)
+    # The notice arrives before the session is ready again: without waiting, the next SQL
+    # hit «BUSY state» (race seen in the E4b CI, QGIS 3.44 · DuckDB 2.0.0)
+    assert wait_for(lambda: session.coordinator.state is SessionState.READY, TIMEOUT)
+
+
+def run(session, sql):
+    before = len(session.events)
+    session.coordinator.execute_sql(sql, RunScope.ALL)
+    assert wait_for(lambda: any(isinstance(e, StatementFinished) for e in session.events[before:]), TIMEOUT)
+    # The statement notifies before the session is free (same race as in `activate`)
+    assert wait_for(lambda: session.coordinator.state is not SessionState.BUSY, TIMEOUT)
+    return next(e for e in session.events[before:] if isinstance(e, StatementFinished)).result
+
+
+# -- AX-1: declared CRS, axes not reordered ----------------------------------------------------------
+
+
+@pytest.mark.parametrize("mode", list(LoadMode))
+def test_ax_1a_crs84(session, mode):
+    ev = session.load(mode, f"SELECT {POINT}::GEOMETRY('OGC:CRS84') AS g")
+    assert isinstance(ev, LoadFinished), getattr(ev, "message", ev)
+    layer = only_layer()
+    p = assert_lapaz_degrees(layer, "OGC:CRS84")
+    u = to_utm(layer.crs(), p)
+    assert u.x() == pytest.approx(UTM[0], abs=0.01) and u.y() == pytest.approx(UTM[1], abs=0.01)
+
+
+@needs_spatial
+@pytest.mark.parametrize("mode", list(LoadMode))
+def test_ax_1b_epsg_4326_keeps_x_as_longitude(session, mode):
+    activate(session)
+    ev = session.load(mode, f"SELECT {POINT}::GEOMETRY('EPSG:4326') AS g")
+    assert isinstance(ev, LoadFinished), getattr(ev, "message", ev)
+    layer = only_layer()
+    p = assert_lapaz_degrees(layer, "EPSG:4326")
+    assert layer.crs().hasAxisInverted()
+    u = to_utm(layer.crs(), p)
+    assert u.x() == pytest.approx(UTM[0], abs=0.01) and u.y() == pytest.approx(UTM[1], abs=0.01)
+
+
+@needs_spatial
+@pytest.mark.parametrize("mode", list(LoadMode))
+def test_ax_1c_st_transform_from_user_sql(session, mode):
+    activate(session)
+    ev = session.load(mode, f"SELECT ST_Transform({POINT}::GEOMETRY('EPSG:4326'), 'EPSG:32719', true) AS g")
+    assert isinstance(ev, LoadFinished), getattr(ev, "message", ev)
+    layer = only_layer()
+    assert layer.crs().authid() == "EPSG:32719"
+    p = point_of(layer)
+    assert p.x() == pytest.approx(UTM[0], abs=0.01) and p.y() == pytest.approx(UTM[1], abs=0.01)
+
+
+@needs_spatial
+@pytest.mark.parametrize("mode", list(LoadMode))
+def test_ax_1c_four_argument_form_declares_no_crs(session, mode):
+    """F-99: `ST_Transform(g, source, target, …)` gives GEOMETRY without a CRS: it is not invented (C4)."""
+    activate(session)
+    sql = f"SELECT ST_Transform({POINT}::GEOMETRY, 'EPSG:4326', 'EPSG:32719', true) AS g"
+    ev = session.load(mode, sql, crs_override="")
+    assert isinstance(ev, LoadFinished), getattr(ev, "message", ev)
+    layer = only_layer()
+    assert not layer.crs().isValid()
+    p = point_of(layer)
+    assert p.x() == pytest.approx(UTM[0], abs=0.01) and p.y() == pytest.approx(UTM[1], abs=0.01)
+
+
+# -- AX-2 and AX-3: geometry_always_xy is shown and never changed ----------------------------------------
+
+
+@needs_spatial
+def test_ax_2_axis_setting_is_shown_never_changed(session):
+    result = run(session, f"SELECT {POINT}::GEOMETRY AS g")
+    assert "geometry_always_xy" not in result.message  # without spatial the setting does not exist
+    activate(session)
+    activated = next(e for e in session.events if isinstance(e, SpatialActivated))
+    assert activated.always_xy in ("not set", "true")  # 2.0: not set; 2.1 sets it to true
+    expected = activated.always_xy
+    assert f"geometry_always_xy: {expected}" in run(session, f"SELECT {POINT}::GEOMETRY AS g").message
+    for value in ("true", "false"):
+        run(session, f"SET geometry_always_xy = {value}")
+        assert f"geometry_always_xy: {value}" in run(session, f"SELECT {POINT}::GEOMETRY AS g").message
+    assert "geometry_always_xy" not in run(session, "SELECT 1 AS n").message  # only with geometry
+    probe = probe_spatial()
+    assert probe.loaded and probe.always_xy
+    assert f"geometry_always_xy: {probe.always_xy}" in _check_spatial(lambda: probe).detail
+
+
+@needs_spatial
+@pytest.mark.skipif(duckdb.__version__ < "2", reason="DuckDB 2.0: ST_Transform requires the order of axes")
+def test_ax_3_st_transform_without_axis_order_is_the_users_error(session):
+    activate(session)
+    if next(e for e in session.events if isinstance(e, SpatialActivated)).always_xy != "not set":
+        pytest.skip("geometry_always_xy already has a default value in this version")
+    ev = session.load(
+        LoadMode.MEMORY, f"SELECT ST_Transform({POINT}::GEOMETRY, 'EPSG:4326', 'EPSG:32719') AS g"
+    )
+    assert isinstance(ev, LoadFailed)
+    assert "geometry_always_xy" in ev.message or "axis order" in ev.message
+    assert list(QgsProject.instance().mapLayers().values()) == []
+    assert "geometry_always_xy: not set" in run(session, f"SELECT {POINT}::GEOMETRY AS g").message
+
+
+# -- AX-4: missing or unrecognised CRS ----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("mode", list(LoadMode))
+def test_ax_4a_without_crs_none_is_assigned(session, mode):
+    ev = session.load(mode, f"SELECT {POINT}::GEOMETRY AS g", crs_override="")
+    assert isinstance(ev, LoadFinished)
+    layer = only_layer()
+    assert not layer.crs().isValid()
+    p = point_of(layer)
+    assert (p.x(), p.y()) == (pytest.approx(LON, abs=1e-9), pytest.approx(LAT, abs=1e-9))
+    assert "No CRS assigned" in ev.report.warnings
+
+
+@pytest.mark.parametrize("mode", list(LoadMode))
+def test_ax_4b_unknown_crs_is_kept_in_the_message_not_replaced(session, mode):
+    ev = session.load(mode, f"SELECT ST_SetCRS({POINT}::GEOMETRY, 'FOO:123') AS g")
+    assert isinstance(ev, LoadFinished)
+    layer = only_layer()
+    assert not layer.crs().isValid()
+    p = point_of(layer)
+    assert (p.x(), p.y()) == (pytest.approx(LON, abs=1e-9), pytest.approx(LAT, abs=1e-9))
+    assert "CRS «FOO:123» not recognized by QGIS: no CRS assigned" in ev.report.warnings
+
+
+@pytest.mark.parametrize("mode", list(LoadMode))
+def test_ax_4c_choosing_a_crs_labels_without_moving(session, mode):
+    ev = session.load(mode, f"SELECT ST_SetCRS({POINT}::GEOMETRY, 'FOO:123') AS g", crs_override="EPSG:4326")
+    assert isinstance(ev, LoadFinished)
+    assert_lapaz_degrees(only_layer(), "EPSG:4326")
+
+
+# -- AX-5: «Reproject to…» in the copies -------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("mode", COPIES)
+def test_ax_5_reproject_copies_with_qgis(session, mode):
+    session.sql(f"CREATE TABLE p AS SELECT 1 AS id, {POINT}::GEOMETRY('OGC:CRS84') AS g")
+    ev = session.load(mode, "SELECT * FROM p", "p", reproject_to="EPSG:32719")
+    assert isinstance(ev, LoadFinished), getattr(ev, "message", ev)
+    layer = only_layer()
+    assert layer.crs().authid() == "EPSG:32719"
+    p = point_of(layer)
+    assert p.x() == pytest.approx(UTM[0], abs=0.01) and p.y() == pytest.approx(UTM[1], abs=0.01)
+    assert "Reprojected from OGC:CRS84 to EPSG:32719" in ev.report.warnings
+    raw = session.rows("SELECT ST_AsText(g) FROM p")[0][0]
+    assert raw == "POINT (-68.15 -16.5)"  # the source in DuckDB does not change
+
+
+@pytest.mark.parametrize("mode", COPIES)
+def test_reproject_needs_a_source_crs(session, mode):
+    ev = session.load(mode, f"SELECT {POINT}::GEOMETRY AS g", crs_override="", reproject_to="EPSG:32719")
+    assert isinstance(ev, LoadFailed)
+    assert "needs a source CRS" in ev.message
+    assert list(QgsProject.instance().mapLayers().values()) == []
+
+
+def test_reproject_after_choosing_the_source_crs(session):
+    ev = session.load(
+        LoadMode.SNAPSHOT,
+        f"SELECT {POINT}::GEOMETRY AS g",
+        crs_override="EPSG:4326",
+        reproject_to="EPSG:32719",
+    )
+    assert isinstance(ev, LoadFinished)
+    p = point_of(only_layer())
+    assert p.x() == pytest.approx(UTM[0], abs=0.01) and p.y() == pytest.approx(UTM[1], abs=0.01)
+
+
+def test_connected_is_never_reprojected(session):
+    with pytest.raises(Exception, match="is not reprojected"):
+        session.coordinator.load(
+            LoadRequest(
+                sql=f"SELECT {POINT}::GEOMETRY('OGC:CRS84') AS g",
+                mode=LoadMode.CONNECTED,
+                layer_name="c",
+                reproject_to="EPSG:32719",
+            )
+        )

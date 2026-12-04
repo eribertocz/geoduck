@@ -1,0 +1,3 @@
+# The repository keeps «\n» line ends on every system. On Windows, a checkout with core.autocrlf=true would
+# turn spec/ into «\r\n» and break docs/manifest.json, whose sizes and SHA-256 are those of the files as stored.
+* text=auto eol=lf

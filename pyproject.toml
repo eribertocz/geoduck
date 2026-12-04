@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# This file configures the development tools. The plugin is distributed as a QGIS ZIP
+# (tools/build_zip.py); QGIS does not install this project with pip.
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geoduck"
+dynamic = ["version"]
+description = "DuckDB in QGIS: spatial SQL and layers in both directions"
+readme = "README.md"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+# Runtime dependencies inside the QGIS Python. Wide range; the exact pin per cell lives in
+# constraints/ and compat/matrix.toml.
+dependencies = ["duckdb>=1.5.4", "pyarrow>=18.1.0"]  # approved minimum (ADR-0009): QGIS 3.34's on Windows
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[tool.setuptools.dynamic]
+version = { attr = "geoduck.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["geoduck*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["spec"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PL", "N"]
+ignore = ["PLR0913", "PLR2004", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004", "N802", "PLC0415"]
+"tools/**" = ["PLC0415"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["geoduck"]
+strict = true
+ignore_missing_imports = true
+
+# The UI and the composition root depend on PyQt/PyQGIS, without typed stubs in CI: they are checked by
+# the tests in tests/qgis on real QGIS. The core (domain, app, engine, infra) is strict.
+[[tool.mypy.overrides]]
+module = ["geoduck.ui.*", "geoduck.plugin"]
+ignore_errors = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "qgis: requiere PyQGIS real",
+  "engine: requiere DuckDB real",
+]

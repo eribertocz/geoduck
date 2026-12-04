@@ -1,0 +1,4 @@
+# Cell win-qgis-4.2: PENDING, status "not tested".
+# Completed after reading the certification facts (Python and NumPy of the 4.2.3 installer).
+# Rule (F-13, F-15): only duckdb; QGIS's PyArrow and NumPy if it ships them.
+duckdb==2.0.0

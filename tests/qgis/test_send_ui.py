@@ -1,0 +1,359 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""«Send to DuckDB»: dialog, entry points and notices (G8 · E3; AT-IMP-001, AT-IMP-002, AT-IMP-006).
+
+Real QGIS, coordinator and DuckDB worker; without `spatial`. Since G9 · E6 the notices are in GeoDuck's
+footer (`ui/pro/add_layers`, F-131); the dialog is the same.
+"""
+
+from __future__ import annotations
+
+import pytest
+from qgis.core import (
+    QgsApplication,
+    QgsCoordinateReferenceSystem,
+    QgsFeature,
+    QgsGeometry,
+    QgsPointXY,
+    QgsProject,
+    QgsRasterLayer,
+    QgsVectorLayer,
+)
+from qgis.PyQt.QtCore import Qt
+
+import geoduck
+from geoduck.app.coordinator import SessionCoordinator
+from geoduck.app.events import SendFailed, SendFinished
+from geoduck.domain.importing import Conflict, ImportMode
+from geoduck.domain.session import SessionState
+from geoduck.engine.worker import SessionWorker
+from geoduck.qgis_bridge.importer import LayerSender
+from geoduck.qgis_bridge.loader import BridgeLoader
+from geoduck.ui.dispatcher import QtDispatcher
+from geoduck.ui.send_dialog import OPEN_AFTER_SETTING, SendDialog
+from tests.qgis.conftest import wait_for
+
+pytestmark = pytest.mark.qgis
+
+TIMEOUT = 60
+
+
+def points(name, n=5, *, crs="EPSG:4326", fields="field=id:integer&field=name:string"):
+    layer = QgsVectorLayer(f"Point?crs={crs}&{fields}", name, "memory")
+    feats = []
+    for i in range(n):
+        f = QgsFeature(layer.fields())
+        f.setAttributes([i, f"p{i}"][: len(layer.fields())])
+        f.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(-68 + i, -16)))
+        feats.append(f)
+    layer.dataProvider().addFeatures(feats)
+    QgsProject.instance().addMapLayer(layer)
+    return layer
+
+
+class Store(dict):
+    def value(self, key, defaultValue=None):  # noqa: N803
+        return self.get(key, defaultValue)
+
+    def setValue(self, key, value):
+        self[key] = value
+
+
+class Env:
+    def __init__(self, iface):
+        from qgis.core import QgsSettings
+
+        QgsSettings().setValue(OPEN_AFTER_SETTING, False)
+        self.events = []
+        self.loader = BridgeLoader()
+        self.coordinator = SessionCoordinator(SessionWorker, QtDispatcher(), self.loader, LayerSender())
+        self.coordinator.subscribe(self.events.append)
+        self.coordinator.start_memory_session()
+        assert wait_for(lambda: self.coordinator.state is SessionState.READY, TIMEOUT)
+        assert wait_for(lambda: self.coordinator.catalog is not None, TIMEOUT)
+        self.engine = self.coordinator._engine
+        self.parent = iface.window
+
+    def rows(self, text):
+        return self.engine.submit(lambda h, t: h.execute(text, max_rows=1000)).future.result(TIMEOUT).rows
+
+    def dialog(self, layer_ids, checked=None) -> SendDialog:
+        dialog = SendDialog(
+            self.coordinator.send_candidates(layer_ids),
+            self.coordinator.catalog,
+            self.coordinator.read_import_target,
+            self.parent,
+            checked=set(layer_ids if layer_ids is not None else checked or []),
+        )
+        assert wait_for(lambda: dialog._target is not None or dialog._target_error, TIMEOUT)
+        return dialog
+
+    def send(self, dialog):
+        before = len(self.events)
+        self.coordinator.send_layers(dialog.request())
+
+        def ended():
+            return [e for e in self.events[before:] if isinstance(e, (SendFinished, SendFailed))]
+
+        assert wait_for(lambda: bool(ended()), TIMEOUT)
+        assert wait_for(lambda: QgsApplication.taskManager().countActiveTasks() == 0, TIMEOUT)
+        assert wait_for(lambda: self.coordinator.state is SessionState.READY, TIMEOUT)
+        return ended()[0]
+
+    def close(self):
+        self.coordinator.shutdown()
+        self.loader.shutdown()
+
+
+@pytest.fixture
+def env(iface):
+    e = Env(iface)
+    yield e
+    e.close()
+    QgsProject.instance().removeAllMapLayers()
+
+
+def state(dialog, i):
+    return dialog.row_state(i)
+
+
+# -- AT-IMP-002: what will happen per row -----------------------------------------------------------------
+
+
+def test_new_table_and_send_with_defaults(env):
+    layer = points("Zones of irrigation")
+    dialog = env.dialog([layer.id()])
+    assert dialog.names[0].text() == "zones_of_irrigation"
+    assert state(dialog, 0).kind == "send" and state(dialog, 0).text == "New table"
+    assert dialog.send_button.isEnabled()
+    assert not dialog.only_selected.isVisible() and not dialog.as_view.isVisible()  # only what applies
+    event = env.send(dialog)
+    assert isinstance(event, SendFinished), event
+    assert env.rows("SELECT count(*) FROM zones_of_irrigation") == ((5,),)
+
+
+def test_existing_table_is_not_sent_by_default(env):
+    env.rows("CREATE TABLE zones AS SELECT 1 AS id")
+    layer = points("zones")
+    dialog = env.dialog([layer.id()])
+    assert state(dialog, 0).kind == "skip" and "Already exists" in state(dialog, 0).text
+    assert not dialog.conflicts[0].isHidden()
+    assert not dialog.send_button.isEnabled()  # nothing to send: nothing is overwritten without choosing it
+
+
+def test_replace_append_and_another_name(env):
+    env.rows(
+        "CREATE TABLE zones AS SELECT 1 AS id, 'x' AS name, "
+        "ST_SetCRS('POINT(0 0)'::GEOMETRY, 'EPSG:4326') AS geom"
+    )
+    layer = points("zones")
+    dialog = env.dialog([layer.id()])
+    combo = dialog.conflicts[0]
+    combo.setCurrentIndex(combo.findData(Conflict.APPEND))
+    assert state(dialog, 0).mode is ImportMode.APPEND, state(dialog, 0).text
+    event = env.send(dialog)
+    assert isinstance(event, SendFinished), event
+    assert env.rows("SELECT count(*) FROM zones") == ((6,),)
+    assert not event.report.tables[0].can_undo
+
+    dialog = env.dialog([layer.id()])
+    dialog.conflicts[0].setCurrentIndex(dialog.conflicts[0].findData(Conflict.REPLACE))
+    assert state(dialog, 0).mode is ImportMode.REPLACE
+    assert "cannot be undone" in dialog.summary.text()
+    assert isinstance(env.send(dialog), SendFinished)
+    assert env.rows("SELECT count(*) FROM zones") == ((5,),)
+
+    dialog = env.dialog([layer.id()])
+    dialog.conflicts[0].setCurrentIndex(dialog.conflicts[0].findData(Conflict.RENAME))
+    assert dialog.names[0].text() == "zones_2" and state(dialog, 0).text == "New table"
+
+
+def test_append_with_incompatible_columns_says_which(env):
+    env.rows("CREATE TABLE zones AS SELECT 'one' AS id")
+    layer = points("zones")
+    dialog = env.dialog([layer.id()])
+    dialog.conflicts[0].setCurrentIndex(dialog.conflicts[0].findData(Conflict.APPEND))
+    row = state(dialog, 0)
+    assert row.kind == "blocked" and "«id»" in row.text
+    assert not dialog.send_button.isEnabled()
+
+
+def test_two_layers_with_the_same_table_name(env):
+    a, b = points("a"), points("b")
+    dialog = env.dialog([a.id(), b.id()])
+    dialog.names[1].setText("A")  # DuckDB is case-insensitive
+    assert state(dialog, 0).kind == "blocked" and "other layer" in state(dialog, 0).text
+    assert not dialog.send_button.isEnabled()
+    dialog.items[1].setCheckState(0, Qt.CheckState.Unchecked)
+    assert state(dialog, 0).kind == "send" and dialog.send_button.isEnabled()
+
+
+def test_only_selected_appears_with_a_selection(env):
+    layer = points("sel", 10)
+    layer.selectByIds([1, 2])
+    dialog = env.dialog([layer.id()])
+    assert dialog.only_selected.isVisibleTo(dialog) and "(2)" in dialog.only_selected.text()
+    dialog.only_selected.setChecked(True)
+    assert isinstance(env.send(dialog), SendFinished)
+    assert env.rows("SELECT count(*) FROM sel") == ((2,),)
+
+
+def test_temporary_destination(env):
+    layer = points("tmp")
+    dialog = env.dialog([layer.id()])
+    dialog.destination.setCurrentIndex(dialog.destination.count() - 1)
+    assert wait_for(lambda: dialog._target is not None, TIMEOUT)
+    assert dialog.temporary
+    assert isinstance(env.send(dialog), SendFinished)
+    assert env.rows("SELECT count(*) FROM temp.main.tmp") == ((5,),)
+
+
+def test_old_file_format_offers_without_crs(env, tmp_path):
+    env.rows(f"ATTACH '{tmp_path / 'old.duckdb'}' AS old (STORAGE_VERSION 'v1.0.0')")
+    env.coordinator.refresh_catalog()
+    assert wait_for(
+        lambda: env.coordinator.catalog is not None and len(env.coordinator.catalog.databases) == 2, TIMEOUT
+    )
+    layer = points("layer")
+    dialog = env.dialog([layer.id()])
+    dialog.destination.setCurrentIndex(dialog.destinations.index(("old", "main")))
+    assert wait_for(lambda: dialog._target is not None, TIMEOUT)
+    assert state(dialog, 0).kind == "blocked"
+    assert dialog.without_crs.isVisibleTo(dialog) and dialog.crs_note.isVisibleTo(dialog)
+    assert not dialog.send_button.isEnabled()  # nothing is written until the user chooses (§7, F-120)
+    dialog.without_crs.setChecked(True)
+    assert state(dialog, 0).kind == "send"
+    event = env.send(dialog)
+    assert isinstance(event, SendFinished), event
+    assert env.rows(
+        "SELECT data_type FROM duckdb_columns() WHERE database_name = 'old' AND column_name = 'geom'"
+    ) == (("GEOMETRY",),)
+
+
+# -- AT-IMP-001: entry points ------------------------------------------------------------------------
+
+
+def test_raster_layer_is_shown_disabled_with_its_reason(env, tmp_path):
+    vector = points("v")
+    raster = QgsRasterLayer("", "relieve")  # not valid, but raster
+    QgsProject.instance().addMapLayer(raster, True)
+    dialog = env.dialog(None, [vector.id()])
+    names = [dialog._candidates[i].name for i in range(len(dialog.items))]
+    i = names.index("relieve")
+    assert not (dialog.items[i].flags() & Qt.ItemFlag.ItemIsEnabled)
+    assert "vector" in state(dialog, i).text
+    assert dialog.items[names.index("v")].checkState(0) == Qt.CheckState.Checked
+
+
+def test_from_the_plus_nothing_is_checked_without_a_selection(env):
+    points("a")
+    dialog = env.dialog(None, [])
+    assert dialog.items[0].checkState(0) == Qt.CheckState.Unchecked
+    assert "at least one" in dialog.summary.text()
+
+
+def test_without_session_it_explains_what_to_do(iface):
+    plugin = geoduck.classFactory(iface)
+    plugin.initGui()
+    try:
+        layer = points("no session")
+        plugin.content.send_layers([layer.id()])
+        assert "Start GeoDuck" in plugin.content.notice.text()
+    finally:
+        plugin.unload()
+        QgsProject.instance().removeAllMapLayers()
+
+
+def test_plugin_registers_the_layer_action_and_the_plus_entry(iface):
+    plugin = geoduck.classFactory(iface)
+    plugin.initGui()
+    actions = {a.objectName() for a in iface.layer_actions}
+    assert "geoduckSendToDuckDB" in actions
+    assert plugin.content.sidebar.send_action in plugin.content.sidebar.add_menu.actions()
+    plugin.unload()
+    assert "geoduckSendToDuckDB" not in {a.objectName() for a in iface.layer_actions}
+
+
+def test_failure_says_nothing_changed(env):
+    layer = points("t")
+    dialog = env.dialog([layer.id()])
+    env.rows("CREATE TABLE t AS SELECT 1 AS x")  # appears after the dialog opens
+    event = env.send(dialog)
+    assert isinstance(event, SendFailed) and not event.cancelled
+    assert list(env.rows("SELECT x FROM t")) == [(1,)]  # the previous table, intact
+
+
+# -- «Reproject to…» and custom CRSs (E4; AT-IMP-003, AT-IMP-007) ------------------------------------
+
+
+def test_reproject_from_the_dialog(env):
+
+    layer = points("geo")
+    dialog = env.dialog([layer.id()])
+    assert dialog.reproject_row.isVisibleTo(dialog)
+    dialog.reproject.setChecked(True)
+    dialog.reproject_crs.setCrs(QgsCoordinateReferenceSystem("EPSG:32719"))
+    assert dialog.reproject_to == "EPSG:32719"
+    assert "EPSG:32719" in dialog.summary.text()
+    assert isinstance(env.send(dialog), SendFinished)
+    assert env.rows("SELECT DISTINCT typeof(geom) FROM geo") == (("GEOMETRY('EPSG:32719')",),)
+
+
+def test_reproject_without_source_crs_is_blocked(env):
+
+    layer = QgsVectorLayer("Point?field=id:integer", "without src", "memory")
+    layer.setCrs(QgsCoordinateReferenceSystem())  # the memory layer has EPSG:4326 by default
+    QgsProject.instance().addMapLayer(layer)
+    dialog = env.dialog([layer.id()])
+    dialog.reproject.setChecked(True)
+    dialog.reproject_crs.setCrs(QgsCoordinateReferenceSystem("EPSG:32719"))
+    assert state(dialog, 0).kind == "blocked" and "has no CRS" in state(dialog, 0).text
+
+
+def test_custom_crs_is_announced(env):
+
+    layer = points("own")
+    proj = (
+        "+proj=tmerc +lat_0=0 +lon_0=-63.5 +k=0.9996 +x_0=500000 +y_0=10000000 +ellps=WGS84 +units=m +no_defs"
+    )
+    layer.setCrs(QgsCoordinateReferenceSystem.fromProj(proj))
+    dialog = env.dialog([layer.id()])
+    warnings = dialog._candidates[0].warnings
+    assert any("PROJJSON" in w for w in warnings)
+    assert state(dialog, 0).kind == "send"
+
+
+def test_append_after_reprojecting_compares_the_target_crs(env):
+
+    env.rows(
+        "CREATE TABLE utm AS SELECT 1 AS id, 'x' AS name, "
+        "ST_SetCRS('POINT(0 0)'::GEOMETRY, 'EPSG:32719') AS geom"
+    )
+    layer = points("utm")
+    dialog = env.dialog([layer.id()])
+    dialog.conflicts[0].setCurrentIndex(dialog.conflicts[0].findData(Conflict.APPEND))
+    assert state(dialog, 0).kind == "blocked"  # the layer is in EPSG:4326
+    dialog.reproject.setChecked(True)
+    dialog.reproject_crs.setCrs(QgsCoordinateReferenceSystem("EPSG:32719"))
+    assert state(dialog, 0).mode is ImportMode.APPEND, state(dialog, 0).text
+    assert isinstance(env.send(dialog), SendFinished)
+    assert env.rows("SELECT count(*) FROM utm") == ((6,),)
+
+
+def test_reproject_without_target_crs_cannot_send(env):
+
+    layer = points("geo")
+    dialog = env.dialog([layer.id()])
+    dialog.reproject.setChecked(True)
+    dialog.reproject_crs.setCrs(QgsCoordinateReferenceSystem())
+    assert dialog.reproject_to is None
+    assert not dialog.send_button.isEnabled() and "target CRS" in dialog.summary.text()
+
+
+def test_the_folded_geometry_row_shows_the_crs_it_will_have(env):
+    layer = points("geo")
+    dialog = env.dialog([layer.id()])
+    row = dialog.geometry_rows[0]
+    assert row.text(0).endswith("GEOMETRY(EPSG:4326)")
+    dialog.reproject.setChecked(True)
+    dialog.reproject_crs.setCrs(QgsCoordinateReferenceSystem("EPSG:32719"))
+    assert row.text(0).endswith("GEOMETRY(EPSG:32719)")

@@ -1,0 +1,5 @@
+# Cell win-qgis-3.44-py312: PROPOSED, status "not tested".
+# win_amd64 cp312 wheels verified with `pip download` on 2026-11-01.
+# Only duckdb: if QGIS 3.44 ships PyArrow (like 3.34.15), its own is used (F-13). If it does not,
+# add pyarrow<26 when QGIS ships NumPy 1.x (F-03, ADR-0009). To confirm in the certification.
+duckdb==2.0.0

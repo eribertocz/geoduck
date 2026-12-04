@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Logo de GeoDuck: un marcador de mapa con un pato; marca propia, sin el amarillo ni el círculo de DuckDB.
+       Turquesa lago #0E8A87 en un degradado sutil, pico ámbar #F2A33A, ojo #0A5E5C. -->
+  <defs>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12A09C"/>
+      <stop offset="0.5" stop-color="#0E8A87"/>
+      <stop offset="1" stop-color="#0B7471"/>
+    </linearGradient>
+    <linearGradient id="beak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDB24B"/>
+      <stop offset="0.5" stop-color="#F2A33A"/>
+      <stop offset="1" stop-color="#EE9632"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 4C37 4 16 25 16 52c0 34 48 72 48 72s48-38 48-72C112 25 91 4 64 4z" fill="url(#lake)"/>
+  <path d="M76 39.5Q98 40.5 98 46Q98 51.5 76 53z" fill="url(#beak)"/>
+  <path d="M40 64C35 61 30 56 27.5 50.5C34 54 41 57 49 58z" fill="#fff"/>
+  <ellipse cx="60" cy="69" rx="27" ry="14" fill="#fff"/>
+  <circle cx="68" cy="44" r="15" fill="#fff"/>
+  <circle cx="71" cy="40" r="3.4" fill="#0A5E5C"/>
+  <circle cx="72.2" cy="38.8" r="1" fill="#fff"/>
+  <path d="M44 67q14 9 30 0" fill="none" stroke="#0E8A87" stroke-width="3" stroke-linecap="round" opacity=".32"/>
+</svg>

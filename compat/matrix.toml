@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# GeoDuck compatibility matrix (ADR-0005, ADR-0009).
+# Allowed statuses (spec/qa/test-strategy.md §5):
+#   "certified" | "known with limitations" | "not tested" | "incompatible"
+# A cell becomes "certified" only with evidence from a real Windows machine.
+# "api_verified_linux" records the G0 evidence on Linux; it is NOT a certification.
+# The Ubuntu CI jobs that reproduce the dependency versions of a cell (e.g. PyArrow 18.1.0 +
+# NumPy 1.26.4) are not a Windows certification either.
+
+schema = 1
+updated = "2026-11-30"
+# D8 (2026-11-01): minimum QGIS = 3.34 (first series with Python >= 3.10 on Windows), DuckDB >= 1.5.0.
+# 2026-11-15 (#154): DuckDB >= 1.5.4. Below it, a rectangle filter skips rows when a large file database is
+# reopened (Connected layers came out empty or incomplete).
+# F-13: on QGIS for Windows the PyArrow shipped with QGIS is used; GeoDuck installs only duckdb.
+
+[duckdb]
+minimum = "1.5.4"
+recommended = "1.5.6"     # D5: recommended in the 1.5 branch; 2.x with verified support
+ci_versions = ["1.5.4", "1.5.6", "2.0.0"]
+
+[[cell]]
+id = "win-qgis-3.44-py312"
+priority = "P0"
+qgis = "3.44.x LTR"
+qt = "5.15"
+python = "3.12"            # documented (QGIS issue #63733); to confirm in the certification
+numpy = "1.26.4?"          # to confirm in the certification
+duckdb = ["1.5.4", "1.5.6", "2.0.0"]
+pyarrow = "the one shipped with QGIS, if any (F-13); to verify on 3.44"
+constraints = "constraints/win-qgis-3.44-py312.txt"
+status = "not tested"
+api_verified_linux = "QGIS 3.44.14 conda-forge, Py 3.12.16, DuckDB 1.5.0/2.0.0, PyArrow 25.0.1"
+
+[[cell]]
+id = "win-qgis-4.2-pyXX"
+priority = "P0"
+qgis = "4.2.3"
+qt = "6"
+python = "3.12.16 (verified on Windows, OSGeo4W 4.2.3)"
+numpy = "2.5.4 (verified on Windows)"
+duckdb = ["2.0.0"]           # 1.5.x to verify on Windows
+pyarrow = "26.0.0, the one shipped with OSGeo4W (verified on Windows; F-13)"
+constraints = "constraints/win-qgis-4.2.txt"
+status = "not tested"          # certification needs the pytest suites, a GUI review and DuckDB 1.5.x on Windows
+verify_env_windows = "PASS 11/11 2026-11-30 (Qt 6.11.1, spatial)"
+# 2026-11-30, last run: 1689/1697 pass. The 8 failures are not in GeoDuck's behaviour, except the
+# Ctrl+Space case, still to check by hand: spec_sync x2 (that checkout kept «\r\n» from before
+# .gitattributes), test_i18n_ui x3 (the script dropped the QGIS PYTHONPATH; fixed), test_pro_send and
+# test_pro_table (timing; the first also fails on Linux, 1 in 5), test_completion_ui Ctrl+Space.
+pytest_windows = "1689/1697 2026-11-30"
+api_verified_linux = "QGIS 4.2.3 conda-forge, Qt 6.11.2, Py 3.14.10, DuckDB 1.5.0/2.0.0, PyArrow 25.0.1"
+
+[[cell]]
+id = "win-qgis-4.4-pyXX"
+priority = "P0 proposed (decision D3)"
+qgis = "4.4.x"
+status = "not tested"
+
+[[cell]]
+id = "win-qgis-4.0"
+priority = "P1"
+qgis = "4.0.x"
+status = "not tested"
+
+[[cell]]
+id = "win-qgis-3.34-py312"
+priority = "P1 (D8: minimum supported version)"
+qgis = "3.34.x LTR (from the first 3.34 with Python 3.12 on Windows)"
+qt = "5.15"
+python = "3.12.8 (verified on Windows, 3.34.15)"
+numpy = "1.26.4 (verified on Windows)"
+duckdb = ["2.0.0"]           # 1.5.x to verify on Windows
+pyarrow = "18.1.0, the one shipped with QGIS (verified on Windows; F-13)"
+constraints = "constraints/win-qgis-3.34-py312.txt"
+status = "not tested"          # certification needs the pytest suites and DuckDB 1.5.x on Windows
+smoke_windows = "passed 2026-11-01"
+api_verified_linux = "QGIS 3.34.4 (Ubuntu apt), Py 3.12.3, NumPy 1.26.4, DuckDB 1.5.0/2.0.0, PyArrow 25.0.1"
+notes = "Needs the QVariant adapter for field types (F-11). QDuckDB embeds DuckDB 1.4.4 (R11)."
+
+[[cell]]
+id = "win-qgis-3.36-3.42"
+priority = "P2"
+qgis = "3.36 / 3.38 / 3.40 / 3.42"
+status = "not tested"
+
+[[cell]]
+id = "win-qgis-before-3.34"
+priority = "out of support (D8)"
+qgis = "3.0 – 3.32 and the first 3.34 builds with Python 3.9"
+status = "incompatible"
+notes = "Python <= 3.9 on Windows (e.g. 3.28.15 ships 3.9.18): there are no DuckDB >= 1.5 wheels for Python <= 3.9 (verified with pip download for 3.6-3.9)."

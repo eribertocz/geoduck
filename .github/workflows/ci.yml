@@ -1,0 +1,225 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# CI in levels (spec/qa/test-strategy.md §2).
+# Linux: lint, unit, architecture, real DuckDB engine (matrix) and headless PyQGIS (conda-forge).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: lint · types · architecture · unit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "ruff>=0.6" "mypy>=1.10" "pytest>=8" "duckdb==2.0.0" "pyarrow==25.0.1"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: python -m pytest tests/unit tests/architecture -q
+      - name: spec/ integrity (master and manifest)
+        run: python tools/spec_sync.py --check
+      - name: Translation catalog (GD-I18N-001)
+        run: python tools/i18n.py --check
+      - name: "User guide (#150): pages, anchors and images"
+        run: python tools/build_guide.py --check
+
+  engine:
+    name: engine · DuckDB ${{ matrix.duckdb }} · Py ${{ matrix.python }} · PyArrow ${{ matrix.pyarrow }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        duckdb: ["1.5.4", "1.5.6", "2.0.0"]   # minimum, latest 1.5.x, latest 2.x (compat/matrix.toml)
+        python: ["3.12", "3.14"]
+        pyarrow: ["25.0.1"]
+        numpy: [""]
+        include:
+          # Reproduces on Ubuntu the dependency versions of QGIS 3.34.15 for Windows (PyArrow 18.1.0 and
+          # NumPy 1.26.4 shipped with QGIS, F-13). It checks APIs; it is NOT a Windows certification.
+          - { duckdb: "1.5.4", python: "3.12", pyarrow: "18.1.0", numpy: "1.26.4" }
+          - { duckdb: "2.0.0", python: "3.12", pyarrow: "18.1.0", numpy: "1.26.4" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: dependencies
+        env:
+          NUMPY_PIN: ${{ matrix.numpy }}
+        run: |
+          python -m pip install "pytest>=8" "duckdb==${{ matrix.duckdb }}" "pyarrow==${{ matrix.pyarrow }}"
+          if [ -n "$NUMPY_PIN" ]; then python -m pip install "numpy==$NUMPY_PIN"; fi
+      # Test environment, not GeoDuck: «Files → DuckDB» with GDAL (qgis-import-spec §10) needs it.
+      - name: spatial extension for the file tests
+        run: python -c "import duckdb; duckdb.connect().execute('INSTALL spatial')" || echo "spatial not available"
+      - run: >-
+          python -m pytest tests/unit tests/engine -q
+          --junitxml=engine-${{ matrix.duckdb }}-py${{ matrix.python }}-pa${{ matrix.pyarrow }}.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-${{ matrix.duckdb }}-py${{ matrix.python }}-pa${{ matrix.pyarrow }}
+          path: engine-*.xml
+
+  qgis:
+    name: PyQGIS headless · QGIS ${{ matrix.qgis }} · DuckDB ${{ matrix.duckdb }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # Minimum supported (3.34), each LTR and the latest (spec/docs/compatibility-distribution.md §1).
+        qgis: ["3.34.6", "3.40.3", "3.44.14", "4.2.3"]
+        duckdb: ["1.5.4", "2.0.0"]
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: qgis
+          # QGIS 3.34 and 4.2 on conda-forge: without pinning draco, the solver picks one (1.5.9, 2026-11) that lacks
+          # the libdraco.so.9 they were built with.
+          create-args: >-
+            qgis=${{ matrix.qgis }} pip
+            ${{ (startsWith(matrix.qgis, '3.34') || startsWith(matrix.qgis, '4.2')) && 'draco=1.5.7' || '' }}
+          cache-environment: true
+      - run: python -m pip install "pytest>=8" "duckdb==${{ matrix.duckdb }}" "pyarrow==25.0.1"
+      - run: python -c "from qgis.core import Qgis; print(Qgis.version())"
+      # The tests that ask for `spatial` (spatial-spec §8 and §10, #193) need it installed; the others
+      # start without it (`GEODUCK_SPATIAL=0`). Without access to extensions.duckdb.org, they are skipped.
+      - name: spatial extension for the AX tests
+        run: python -c "import duckdb; duckdb.connect().execute('INSTALL spatial')" || echo "spatial not available"
+      - name: tests/qgis
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest tests/qgis -q --junitxml=qgis-${{ matrix.qgis }}-${{ matrix.duckdb }}.xml
+      - name: Workspace Pro screenshots
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python tools/pro_shots.py screenshots
+      # G10 (performance-spec §2): informative measurements; they do not block.
+      - name: benchmark (informative)
+        if: startsWith(matrix.qgis, '3.44') || startsWith(matrix.qgis, '4.2')
+        continue-on-error: true
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python tools/perf/bench.py --rows 1000000 --repeat 3 --out perf
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qgis-${{ matrix.qgis }}-duckdb-${{ matrix.duckdb }}
+          path: |
+            qgis-*.xml
+            screenshots/
+            perf/
+
+  # G10 · E5 (performance-spec §6, AT-PERF-005): 1 h of mixed operations. On demand only
+  # (workflow_dispatch): it does not run on every PR.
+  stress:
+    name: stress 1 h · QGIS ${{ matrix.qgis }} · DuckDB 2.0.0
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        qgis: ["3.44.14", "4.2.3"]
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: qgis
+          create-args: qgis=${{ matrix.qgis }} pip ${{ startsWith(matrix.qgis, '4.2') && 'draco=1.5.7' || '' }}
+          cache-environment: true
+      - run: python -m pip install "pytest>=8" "duckdb==2.0.0" "pyarrow==25.0.1"
+      - name: stress
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python tools/perf/stress.py --minutes 60 --rows 200000 --out stress
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stress-qgis-${{ matrix.qgis }}
+          path: stress/
+
+  # #176 (performance-spec §7): the new version against the PR base, on the same runner and in alternating rounds
+  # (runners vary 30–180 % between runs: never against stored numbers). It fails with a regression of more
+  # than 20 % and more than 50 ms in any operation.
+  performance:
+    name: performance · new against base · QGIS 4.2.3 · DuckDB 2.0.0
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: qgis
+          create-args: qgis=4.2.3 pip draco=1.5.7  # no libdraco.so.9 in draco 1.5.9 (conda-forge, 2026-11)
+          cache-environment: true
+      - run: python -m pip install "pytest>=8" "duckdb==2.0.0" "pyarrow==25.0.1"
+      - name: the PR base, side by side
+        run: git worktree add ../base "origin/${{ github.base_ref }}"
+      - name: four alternating rounds (base, new, base, new)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          for round in 1 2; do
+            (cd ../base && python tools/perf/bench.py --rows 1000000 --repeat 3 --out "$GITHUB_WORKSPACE/perf/base-$round") || true
+            python tools/perf/bench.py --rows 1000000 --repeat 3 --out "perf/head-$round" || true
+          done
+      - name: compare
+        run: >-
+          python tools/perf/compare.py --base perf/base-1 perf/base-2 --head perf/head-1 perf/head-2
+          --out perf/comparison.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-ab
+          path: perf/
+
+  build:
+    name: plugin ZIP
+    runs-on: ubuntu-24.04
+    needs: [lint]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: user guide (#150)
+        run: |
+          python -m pip install "mkdocs-material==9.8.1"
+          python tools/build_guide.py
+      - run: python tools/build_zip.py --out dist
+      - name: plugins.qgis.org review (Bandit, detect-secrets, Flake8, files)
+        run: |
+          python -m pip install "bandit==1.9.4" "detect-secrets==1.5.0" "flake8==7.5.0"
+          python tools/check_plugin.py dist/geoduck-*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geoduck-plugin-zip
+          path: dist/

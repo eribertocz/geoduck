@@ -1,0 +1,203 @@
+{
+  "project": "GeoDuck",
+  "edition": "Alpha architecture/spec baseline 0.1",
+  "date": "2026-11-01",
+  "role": "Documentation and specification, not implementation",
+  "documents": [
+    {
+      "path": "GEODUCK_SPEC.md",
+      "bytes": 239776,
+      "sha256": "2827074126e817c346b3dd8606d0686c75d868b960a21c3059db26463675dc4e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4088,
+      "sha256": "448e61bd03ab2f0f52d7f8edb0c35a20e70fe3fe2160ca28d09bf80bbf49821e"
+    },
+    {
+      "path": "docs/adr/0001-session-root-memory.md",
+      "bytes": 998,
+      "sha256": "29b9c7bea4f8885c9abef6e60d5d68b6f3b57efd0797c9bc72fd5dcf0fca26a1"
+    },
+    {
+      "path": "docs/adr/0002-ownership-boundary.md",
+      "bytes": 1143,
+      "sha256": "566c0f215f00e03e2c76f0d93161fb53fc20f6d69b219d0540fad1d178a161c2"
+    },
+    {
+      "path": "docs/adr/0003-arrow-qgis-bridge.md",
+      "bytes": 1129,
+      "sha256": "b1e56d7eb1dde9b40d7652452679b92c8d5bcad7c186756b4360517e3f3e27a2"
+    },
+    {
+      "path": "docs/adr/0004-sql-execution.md",
+      "bytes": 1027,
+      "sha256": "698d00386183659dbaaeed4ad66ffe4bf559680b4b74e82003bdc45f01be007a"
+    },
+    {
+      "path": "docs/adr/0005-compatibility-alpha.md",
+      "bytes": 1035,
+      "sha256": "09895f0c124e22f246cc65b80366f78256795d2c9fe1e393c7875f4dc94dd033"
+    },
+    {
+      "path": "docs/adr/0006-connection-ownership.md",
+      "bytes": 5457,
+      "sha256": "d7ce550df01f1d077745cef2694b16a73f229059906c7507924a720e4b507215"
+    },
+    {
+      "path": "docs/adr/0007-cancellation-interrupt.md",
+      "bytes": 6354,
+      "sha256": "3aaac2acea54baf424ddfd22da21c7456077b699745898ef7006434dbd7dc194"
+    },
+    {
+      "path": "docs/adr/0008-geoarrow-geometry-transport.md",
+      "bytes": 1965,
+      "sha256": "de4204f9bdfec45581145b865ea2450115e9c5bbd1a075782a9d5d7468ac4d39"
+    },
+    {
+      "path": "docs/adr/0009-pyarrow-selection-by-matrix.md",
+      "bytes": 4389,
+      "sha256": "ab34ea346fdeff1ec29f73e9c0a5283688520bea03e0e9e11b8a1da799917bfa"
+    },
+    {
+      "path": "docs/adr/0010-package-boundaries.md",
+      "bytes": 3925,
+      "sha256": "b8a66bac20f6badb42ca526031da0c19f469335650e1b7a61b488073b7537fa3"
+    },
+    {
+      "path": "docs/adr/0011-coexistence-with-other-duckdb-plugins.md",
+      "bytes": 4661,
+      "sha256": "1eeaf9a8d78a4ffd34c0bc0aeb7371ef89cf6c8811b043a300188bd2ec72441e"
+    },
+    {
+      "path": "docs/adr/0012-three-load-modes.md",
+      "bytes": 4340,
+      "sha256": "ff8af713a95411d8dcf144b54e357a5dddc078da2637272e93b21e8dcc245182"
+    },
+    {
+      "path": "docs/adr/0013-single-workspace-dual-presentation.md",
+      "bytes": 2357,
+      "sha256": "94efcf3563377c12ae5f7aa2ff7b4e563b3bbeac0eb21cf2c92ba186daf717fd"
+    },
+    {
+      "path": "docs/adr/0014-notebooks-on-disk.md",
+      "bytes": 2687,
+      "sha256": "fd16e9576f0c1b95aac399ba59af6c9c30690241c6f909f2cdacb506041ac109"
+    },
+    {
+      "path": "docs/adr/0015-qgis-to-duckdb.md",
+      "bytes": 2182,
+      "sha256": "82559ae2827633032176c4bb8bae0bbe268ae97f57c3fbd1d6185cfc77a0b4d8"
+    },
+    {
+      "path": "docs/adr/0016-workspace-pro-qt-widgets.md",
+      "bytes": 3115,
+      "sha256": "c5a4e6589b975da33dc9660b08211b87fb2efdffde71d8c9b2a4fd4c53e4f219"
+    },
+    {
+      "path": "docs/adr/0017-duckdb-install-method.md",
+      "bytes": 2351,
+      "sha256": "d56b4721d6fbf298e9d2c08dc9c7eff69685e935248f6bb6b174cc17bc0ef4e4"
+    },
+    {
+      "path": "docs/adr/README.md",
+      "bytes": 2834,
+      "sha256": "e4ee9e82759269c4e7507bedc0e80640a190df82a5806705062c97d3701c3381"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 7381,
+      "sha256": "ba6d3e7ae4527f73c21450b579897836a8380969049252d3aba1d63d46315e81"
+    },
+    {
+      "path": "docs/compatibility-distribution.md",
+      "bytes": 4795,
+      "sha256": "7312020faf9c2ddd1e057af53eb61d50267174e2d378eb7bea75fc0cee0bd36b"
+    },
+    {
+      "path": "docs/implementation-handoff.md",
+      "bytes": 3721,
+      "sha256": "aab613a1c5e9dd9af8be9750fff69cfca4ecbc76598f9560bda666b268f33b7c"
+    },
+    {
+      "path": "docs/product-spec.md",
+      "bytes": 14476,
+      "sha256": "c1274d7d958586cb8ac29d5a1efe5add1b9209266cb54d423002bda9d6a6513c"
+    },
+    {
+      "path": "docs/references.md",
+      "bytes": 2946,
+      "sha256": "95688cec9199217d7f6b5e242b2bf4fb06251824945597ce27d7c110f51c8335"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "bytes": 9305,
+      "sha256": "de64721b69a5d7d514df3e88ebdb05eebc4682ee4d1f9e8a1e975a41b10796ad"
+    },
+    {
+      "path": "docs/security.md",
+      "bytes": 6043,
+      "sha256": "eb6b3fa8409be99fdedc2942aa9474429c2c32a3e61df7ae762975ccbf8641ae"
+    },
+    {
+      "path": "docs/technology.md",
+      "bytes": 5536,
+      "sha256": "8501866994e7605d0359ab795144fe4289c70e78a8fb52e4655440a67c05ad41"
+    },
+    {
+      "path": "docs/vision.md",
+      "bytes": 2672,
+      "sha256": "49ad24a3c33c9b1d32b080f64f3082214dd9478c099bf0ad67cc9ee375d0a7b5"
+    },
+    {
+      "path": "qa/benchmarks.md",
+      "bytes": 3277,
+      "sha256": "c3e592879b3c398d012ec76775a42a453bf021d162be489f5b365613af999be6"
+    },
+    {
+      "path": "qa/test-strategy.md",
+      "bytes": 16898,
+      "sha256": "0185782c87fcad551ceef172b725c9a511c3ec487643c8ed523579d676823661"
+    },
+    {
+      "path": "specs/performance-spec.md",
+      "bytes": 12212,
+      "sha256": "906b853c988fe68b8ce76287285943a09d5a23c59dcf30743e105ae4b6ac624c"
+    },
+    {
+      "path": "specs/qgis-bridge-spec.md",
+      "bytes": 19012,
+      "sha256": "96d00553535fbbc30884ee65eaf9ca139d6d41c57c2140cbdf9581579e8a3b97"
+    },
+    {
+      "path": "specs/qgis-import-spec.md",
+      "bytes": 14379,
+      "sha256": "983c8324552e0cdf0523f47168d52cb0d8566e3c786be23cbaa639102ddba4fa"
+    },
+    {
+      "path": "specs/session-spec.md",
+      "bytes": 10662,
+      "sha256": "1a2af68e751c10ff2c20dbf9549937fb88922dca0d56a8e605c5c230080623f1"
+    },
+    {
+      "path": "specs/spatial-spec.md",
+      "bytes": 17030,
+      "sha256": "eb64839c83257e502461dc331c30e1f248c7a2131492a9702226f4abbd5ce19f"
+    },
+    {
+      "path": "specs/sql-editor-spec.md",
+      "bytes": 14289,
+      "sha256": "964f1a654717c52152a2cb77f8ea1e9bf22a9bbcab6fd3d603d5a04244021fb7"
+    },
+    {
+      "path": "specs/ui-ux-spec.md",
+      "bytes": 17505,
+      "sha256": "e6f7f5682e0d184f3a63474e40f6f4d658520e04da36b7ed7abeb7d4290d698f"
+    },
+    {
+      "path": "specs/workspace-pro-spec.md",
+      "bytes": 51012,
+      "sha256": "b1bed69838ece7b9a09cf86e602069947350c42d8954372538fb5f16a9dfb50f"
+    }
+  ]
+}

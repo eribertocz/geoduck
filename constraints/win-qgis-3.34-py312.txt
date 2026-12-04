@@ -1,0 +1,4 @@
+# Cell win-qgis-3.34-py312: Windows smoke test passed (2026-11-01), certification pending.
+# Only duckdb is installed, always with --no-deps. PyArrow (18.1.0) and NumPy (1.26.4) are QGIS's:
+# installing another PyArrow fails with «DLL load failed» (F-13) and another NumPy breaks GDAL/scipy (F-15).
+duckdb==2.0.0
