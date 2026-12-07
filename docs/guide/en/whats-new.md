@@ -1,5 +1,12 @@
 # What's new
 
+## 0.13.0a1
+
+- **GeoDuck is open source**: the code and this guide are public on GitHub.
+- **Filters are SQL as they are**: write `IS NULL` or `IS NOT NULL` in a column's filter box; nothing is
+  translated.
+- **Diagnostics follows the QGIS language** in every line.
+
 ## 0.12.0a1
 
 - **If DuckDB crashes**, GeoDuck explains it and "Restart GeoDuck" opens your databases again.
