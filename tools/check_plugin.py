@@ -42,10 +42,7 @@ def run(args: list[str], cwd: Path) -> str:
 def bandit(root: Path) -> tuple[list[str], collections.Counter[str]]:
     report = json.loads(run([tool("bandit"), "-r", "geoduck", "-f", "json", "-q"], root) or "{}")
     results = report.get("results", [])
-    critical = [
-        f"Bandit {r['test_id']} {r['filename']}:{r['line_number']}"
-        for r in results
-    ]
+    critical = [f"Bandit {r['test_id']} {r['filename']}:{r['line_number']}" for r in results]
     # plugins.qgis.org also blocks on B101 (assert) and B608 (SQL built from strings): every Bandit finding
     # is critical here; reviewed SQL builders carry `# nosec B608`.
     return critical, collections.Counter()
