@@ -3,13 +3,16 @@
 All notable changes to GeoDuck. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`. No version is stable yet.
 
-## [Unreleased]
+## [0.13.0a1] — 2026-12-06 · Public Alpha
+
+### Added
+- First public release: open source repository and the user guide online on GitHub Pages.
 
 ### Changed
 - Column filters are SQL as they are and are never translated: empty values are `IS NULL` / `IS NOT NULL`
   (text columns also `= ''`), conditions are joined with `AND` and excluded with `NOT (…)`. The words
   `empty` / `vacío` are no longer accepted.
-- The user guide is in English only, also online on GitHub Pages.
+- The user guide is in English only.
 
 ### Fixed
 - Diagnostics showed «Executable», «Platform», «Result» and «unknown» untranslated, and a repaired copy was
@@ -44,7 +47,7 @@ versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`.
 - Sending a large QGIS layer to DuckDB is slower on Windows than on Linux (measured on a Surface Pro 8);
   under study.
 
-## [0.11.0a1] — 2026-11-29 · Performance
+## 0.11.0a1 — 2026-11-29 · Performance
 
 ### Added
 - Spatial index from a table's right-click menu; the spatial extension is loaded at start.
@@ -64,7 +67,7 @@ versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`.
 - **Ctrl+Enter** runs everything (or the selection); **Ctrl+Shift+Enter**, the statement at the cursor.
 - Requires DuckDB 1.5.4 or later.
 
-## [0.10.0a1] — 2026-11-12 · Workspace Pro
+## 0.10.0a1 — 2026-11-12 · Workspace Pro
 
 ### Added
 - New interface, in its own window or as a panel: sidebar, table and query tabs, **Ctrl+K** to find any table or
@@ -80,7 +83,7 @@ versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`.
 ### Removed
 - The previous interface (explorer, tabbed editor and cell notebooks).
 
-## [0.9.0a1] — 2026-11-06 · QGIS → DuckDB
+## 0.9.0a1 — 2026-11-06 · QGIS → DuckDB
 
 ### Added
 - **Send to DuckDB…** for vector layers and **Import QGIS layers…**: one or more layers (or their selection)
@@ -88,25 +91,25 @@ versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`.
 - A per-layer preview of what will happen; progress with **Cancel**; a final notice with **Open** and
   **Undo**.
 
-## [0.8.0a1] — 2026-11-04 · Notebook (includes SQL Professional)
+## 0.8.0a1 — 2026-11-04 · Notebook (includes SQL Professional)
 
 ### Added
 - SQL cell notebooks, export to CSV or (Geo)Parquet, saving and opening `.sql` files with autosave and recovery.
 - Columns in the explorer, autocompletion and English/Spanish interface following the QGIS language.
 
-## [0.6.0a1] — 2026-11-03 · Workspace UX (includes Spatial Confidence)
+## 0.6.0a1 — 2026-11-03 · Workspace UX (includes Spatial Confidence)
 
 ### Added
 - GeoDuck opens in its own window and can be docked into QGIS without losing the session.
 - Several geometry columns, WKB/WKT columns, correct CRS, mixed geometries split by type, geometry diagnosis and
   repair in a copy.
 
-## [0.4.0a2] — 2026-11-02
+## 0.4.0a2 — 2026-11-02
 
 ### Fixed
 - The Connected layer did not open in QGIS 3.34–3.38; the quick copy received a wrong CRS in QGIS 3.34.
 
-## [0.4.0a1] — 2026-11-02 · QGIS Bridge
+## 0.4.0a1 — 2026-11-02 · QGIS Bridge
 
 ### Added
 - **Load into QGIS** as a memory copy, a quick copy (GeoPackage in `/vsimem`) or a layer connected to DuckDB,
@@ -117,11 +120,4 @@ versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`.
 - `0.3.0a1` SQL execution · `0.2.0a1` connections · `0.1.0a1` foundation (dockable panel, diagnostics, in-memory
   DuckDB session).
 
-[Unreleased]: https://github.com/eribertocz/geoduck/compare/v0.11.0a1...HEAD
-[0.11.0a1]: https://github.com/eribertocz/geoduck/releases/tag/v0.11.0a1
-[0.10.0a1]: https://github.com/eribertocz/geoduck/releases/tag/v0.10.0a1
-[0.9.0a1]: https://github.com/eribertocz/geoduck/releases/tag/v0.9.0a1
-[0.8.0a1]: https://github.com/eribertocz/geoduck/releases/tag/v0.8.0a1
-[0.6.0a1]: https://github.com/eribertocz/geoduck/releases/tag/v0.6.0a1
-[0.4.0a2]: https://github.com/eribertocz/geoduck/releases/tag/v0.4.0a2
-[0.4.0a1]: https://github.com/eribertocz/geoduck/releases/tag/v0.4.0a1
+[0.13.0a1]: https://github.com/eribertocz/geoduck/releases/tag/v0.13.0a1
