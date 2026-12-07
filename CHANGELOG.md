@@ -3,6 +3,12 @@
 All notable changes to GeoDuck. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`. No version is stable yet.
 
+## [Unreleased]
+
+### Changed
+- `metadata.txt` no longer has the deprecated `supportsQt6`; QGIS 4 support comes from
+  `qgisMaximumVersion=4.99` (plugins.qgis.org).
+
 ## [0.13.0a1] — 2026-12-06 · Public Alpha
 
 ### Added

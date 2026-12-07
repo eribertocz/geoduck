@@ -58,8 +58,11 @@ def validate_metadata(version: str) -> list[str]:
         errors.append(
             f"Version {version} is not an Alpha/Beta/RC pre-release (no stable release is published)"
         )
-    if general.get("supportsQt6", "").lower() != "true":
-        errors.append("metadata.txt: supportsQt6 must be True (QGIS 4)")
+    # plugins.qgis.org: QGIS 4 support comes from qgisMaximumVersion; supportsQt6 is deprecated.
+    if general.get("qgisMaximumVersion", "") < "4.99":
+        errors.append("metadata.txt: qgisMaximumVersion must be 4.99 or higher (QGIS 4)")
+    if "supportsQt6" in general:
+        errors.append("metadata.txt: supportsQt6 is deprecated; remove it")
     if not (PKG / general.get("icon", "")).is_file():
         errors.append("metadata.txt: the declared icon does not exist")
     return errors

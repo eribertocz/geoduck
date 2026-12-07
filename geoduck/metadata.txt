@@ -2,7 +2,6 @@
 name=GeoDuck
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
-supportsQt6=True
 description=DuckDB in QGIS: spatial SQL and layers in both directions.
 description[es]=DuckDB en QGIS: SQL espacial y capas en los dos sentidos.
 about=GeoDuck brings DuckDB to QGIS: SQL queries and layers that go back and forth between QGIS and DuckDB.
