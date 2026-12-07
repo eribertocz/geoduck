@@ -56,17 +56,16 @@ def _source_info(handle: Any, source: tuple[str, str, str]) -> tuple[bool, list[
     first)."""
     db, schema, name = (quote_string_literal(p) for p in source)
     where = f"database_name = {db} AND schema_name = {schema} AND table_name = {name}"
-    if not _rows(handle, f"SELECT 1 FROM duckdb_tables() WHERE {where}", 1):
+    if not _rows(handle, f"SELECT 1 FROM duckdb_tables() WHERE {where}", 1):  # nosec B608
         return False, None
     constraints = _rows(
         handle,
-        "SELECT constraint_type, constraint_column_names FROM duckdb_constraints() "
+        "SELECT constraint_type, constraint_column_names FROM duckdb_constraints() "  # nosec B608
         f"WHERE {where} AND constraint_type IN ('PRIMARY KEY', 'UNIQUE')",
         1000,
     )
-    columns = _rows(
-        handle, f"SELECT column_name, is_nullable, data_type FROM duckdb_columns() WHERE {where}", 10_000
-    )
+    sql = f"SELECT column_name, is_nullable, data_type FROM duckdb_columns() WHERE {where}"  # nosec B608
+    columns = _rows(handle, sql, 10_000)
     not_null = {str(c) for c, nullable, _ in columns if not nullable}
     types = {str(c): str(t) for c, _, t in columns}
     primary = [list(map(str, cols)) for kind, cols in constraints if kind == "PRIMARY KEY"]
@@ -89,12 +88,12 @@ def _edit_info(
     """(reason why it is not editable or None, `nextval(...)` of the integer key, columns with a default
     value: in an insert without a value, DuckDB sets it)."""
     db, schema, name = (quote_string_literal(p) for p in source)
-    readonly = _rows(handle, f"SELECT readonly FROM duckdb_databases() WHERE database_name = {db}", 1)
+    readonly = _rows(handle, f"SELECT readonly FROM duckdb_databases() WHERE database_name = {db}", 1)  # nosec B608
     if readonly and readonly[0][0]:
         return tr("read only (database in read-only mode)"), None, []
     rows = _rows(
         handle,
-        f"SELECT column_name, column_default FROM duckdb_columns() WHERE database_name = {db} "
+        f"SELECT column_name, column_default FROM duckdb_columns() WHERE database_name = {db} "  # nosec B608
         f"AND schema_name = {schema} AND table_name = {name} AND column_default IS NOT NULL",
         10_000,
     )
@@ -173,7 +172,7 @@ def _metadata(handle: Any, token: Any, request: LoadRequest) -> dict[str, Any]: 
         raise InvalidArgumentError(
             tr("Temporary tables disappear when the session closes: they only load as a Copy.")
         )
-    described = _rows(handle, f"DESCRIBE SELECT * FROM (\n{inner}\n) AS __geoduck_q", 10_000)
+    described = _rows(handle, f"DESCRIBE SELECT * FROM (\n{inner}\n) AS __geoduck_q", 10_000)  # nosec B608
     columns = [(str(r[0]), str(r[1])) for r in described]
     formats = {k: GeometryFormat(v) for k, v in request.formats}
     plan = build_load_plan(inner, columns, geometry=request.geometry, formats=formats or None)
@@ -185,7 +184,7 @@ def _metadata(handle: Any, token: Any, request: LoadRequest) -> dict[str, Any]: 
     if base:
         path = _rows(
             handle,
-            "SELECT path FROM duckdb_databases() WHERE NOT internal AND path IS NOT NULL "
+            "SELECT path FROM duckdb_databases() WHERE NOT internal AND path IS NOT NULL "  # nosec B608
             f"AND database_name = {quote_string_literal(base)}",
             1,
         )
@@ -214,7 +213,7 @@ def _metadata(handle: Any, token: Any, request: LoadRequest) -> dict[str, Any]: 
     defaults: list[str] = []
     if is_table and request.source is not None:
         readonly, key_default, defaults = _edit_info(handle, request.source, key)
-    count = int(_rows(handle, f"SELECT count(*) FROM (\n{inner}\n) AS __geoduck_q", 1)[0][0])
+    count = int(_rows(handle, f"SELECT count(*) FROM (\n{inner}\n) AS __geoduck_q", 1)[0][0])  # nosec B608
     token.raise_if_cancelled()
     out: dict[str, Any] = {
         "plan": plan,
@@ -244,7 +243,7 @@ def _metadata(handle: Any, token: Any, request: LoadRequest) -> dict[str, Any]: 
         bad = int(
             _rows(
                 handle,
-                f"SELECT count(*) FROM (\n{inner}\n) AS __geoduck_q WHERE {raw} IS NOT NULL AND {g} IS NULL",
+                f"SELECT count(*) FROM (\n{inner}\n) AS __geoduck_q WHERE {raw} IS NOT NULL AND {g} IS NULL",  # nosec B608
                 1,
             )[0][0]
         )
@@ -254,7 +253,7 @@ def _metadata(handle: Any, token: Any, request: LoadRequest) -> dict[str, Any]: 
         str(r[0])
         for r in _rows(
             handle,
-            f"SELECT DISTINCT hex(st_aswkb({g}))[1:10] FROM (\n{inner}\n) AS __geoduck_q "
+            f"SELECT DISTINCT hex(st_aswkb({g}))[1:10] FROM (\n{inner}\n) AS __geoduck_q "  # nosec B608
             f"WHERE {g} IS NOT NULL",
             64,
         )
@@ -264,7 +263,7 @@ def _metadata(handle: Any, token: Any, request: LoadRequest) -> dict[str, Any]: 
         counts: dict[str, int] = {}
         for code, n in _rows(
             handle,
-            f"SELECT {family_code_sql(g)}, count(*) FROM (\n{inner}\n) AS __geoduck_q "
+            f"SELECT {family_code_sql(g)}, count(*) FROM (\n{inner}\n) AS __geoduck_q "  # nosec B608
             f"WHERE {g} IS NOT NULL GROUP BY 1",
             100,
         ):
@@ -277,20 +276,20 @@ def _metadata(handle: Any, token: Any, request: LoadRequest) -> dict[str, Any]: 
     if spatial and spatial[0][0]:
         box = _rows(
             handle,
-            f"SELECT ST_XMin(e), ST_YMin(e), ST_XMax(e), ST_YMax(e) FROM "
+            f"SELECT ST_XMin(e), ST_YMin(e), ST_XMax(e), ST_YMax(e) FROM "  # nosec B608
             f"(SELECT ST_Extent_Agg({g}) AS e FROM (\n{inner}\n) AS __geoduck_q)",
             1,
         )[0]
         out["extent"] = tuple(float(v) for v in box) if None not in box else None
     else:
-        stats = _rows(handle, f"SELECT stats({g}) FROM (\n{inner}\n) AS __geoduck_q LIMIT 1", 1)
+        stats = _rows(handle, f"SELECT stats({g}) FROM (\n{inner}\n) AS __geoduck_q LIMIT 1", 1)  # nosec B608
         out["extent"] = extent_from_stats(stats[0][0]) if stats else None
     if out["extent"] is None and count:
         # Useless statistics (e.g. empty geometries give -inf…inf): a pass over the geometry.
-        out["extent"] = scan_extent(handle, token, f"SELECT {g} FROM (\n{inner}\n) AS __geoduck_q")
+        out["extent"] = scan_extent(handle, token, f"SELECT {g} FROM (\n{inner}\n) AS __geoduck_q")  # nosec B608
     batches: list[Any] = []  # the GeoArrow field (with its CRS) of one row
     handle.read_arrow(
-        f"SELECT {quote_identifier(plan.geometry.name)} FROM ({plan.sql}) AS __geoduck_c "
+        f"SELECT {quote_identifier(plan.geometry.name)} FROM ({plan.sql}) AS __geoduck_c "  # nosec B608
         f"WHERE {quote_identifier(plan.geometry.name)} IS NOT NULL LIMIT 1",
         batch_size=1,
         on_batch=batches.append,

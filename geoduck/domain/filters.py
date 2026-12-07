@@ -284,7 +284,8 @@ def cell_filters(
         labels = []
         for column, values in by_column.values():
             condition = box_condition(column, _in_text(values))
-            assert condition is not None
+            if condition is None:
+                raise RuntimeError("condition is not set")
             parts.append(condition.sql)
             labels.append(condition.label)
         sql = "NOT coalesce(" + " AND ".join(parts) + ", false)"

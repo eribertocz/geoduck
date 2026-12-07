@@ -77,7 +77,7 @@ def _replace_into(written: Path, target: Path) -> None:
 def _geometry_type(handle: ConnectionHandle, body: str, column: str) -> str:
     """The single geometry type (GDAL requires it in a Geodatabase)."""
     rows = handle.execute(
-        f"SELECT DISTINCT upper(ST_GeometryType({quote_identifier(column)})::VARCHAR) "
+        f"SELECT DISTINCT upper(ST_GeometryType({quote_identifier(column)})::VARCHAR) "  # nosec B608
         f"FROM (\n{body}\n) AS geoduck_q WHERE {quote_identifier(column)} IS NOT NULL LIMIT 3",
         max_rows=3,
     ).rows

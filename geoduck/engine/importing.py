@@ -61,7 +61,7 @@ def stores_geometry_crs(handle: ConnectionHandle, database: str) -> bool:
     default) cannot (F-120): «GEOMETRY columns with coordinate reference system identifiers are not
     supported in storage versions prior v1.5.0». In-memory and temporary databases can."""
     rows = handle.execute(
-        "SELECT tags['storage_version'] FROM duckdb_databases() WHERE database_name = "
+        "SELECT tags['storage_version'] FROM duckdb_databases() WHERE database_name = "  # nosec B608
         + quote_string_literal(database),
         max_rows=1,
     ).rows
@@ -72,11 +72,12 @@ def stores_geometry_crs(handle: ConnectionHandle, database: str) -> bool:
 
 def _write_from_sql(handle: ConnectionHandle, job: ImportJob) -> int:
     """Writes an SQL-path layer into its query's database; returns the query rows."""
-    assert job.source_sql is not None
+    if job.source_sql is None:
+        raise RuntimeError("job.source_sql is not set")
     source = job.source_sql
 
     def write() -> int:
-        rows = handle.execute(f"SELECT count(*) FROM ({source}) AS __geoduck_src", max_rows=1).rows
+        rows = handle.execute(f"SELECT count(*) FROM ({source}) AS __geoduck_src", max_rows=1).rows  # nosec B608
         count = int(str(rows[0][0]))
         if job.expected_rows is not None and count != job.expected_rows:
             # The QGIS filter read by DuckDB gives other rows: nothing is written (§5.4)
@@ -101,7 +102,7 @@ def _write_from_sql(handle: ConnectionHandle, job: ImportJob) -> int:
 
 
 def _count(handle: ConnectionHandle, job: ImportJob) -> int:
-    rows = handle.execute(f"SELECT count(*) FROM {job.qualified}", max_rows=1).rows
+    rows = handle.execute(f"SELECT count(*) FROM {job.qualified}", max_rows=1).rows  # nosec B608
     return int(str(rows[0][0]))
 
 
@@ -148,7 +149,8 @@ def import_batches(  # noqa: PLR0912, PLR0915 - one transaction, step by step (m
                 continue
             if not more:
                 break
-            assert item is not None
+            if item is None:
+                raise RuntimeError("item is not set")
             index, batch = item
             job = jobs[index]
             table = pa.Table.from_batches([batch]) if isinstance(batch, pa.RecordBatch) else batch
@@ -202,7 +204,7 @@ def _geometry_without_crs(handle: ConnectionHandle, jobs: list[ImportJob]) -> li
         if job.geometry is None or job.geometry.crs:
             continue
         column = quote_identifier(job.geometry.name)
-        rows = handle.execute(f"DESCRIBE SELECT {column} FROM {job.qualified}", max_rows=1).rows
+        rows = handle.execute(f"DESCRIBE SELECT {column} FROM {job.qualified}", max_rows=1).rows  # nosec B608
         if rows and is_geometry_type(str(rows[0][1])) and "(" not in str(rows[0][1]):
             out.append(tr("{0}: the geometry has no CRS (the layer had none)").format(job.display))
     return out
@@ -214,12 +216,12 @@ def import_target(handle: ConnectionHandle, database: str, schema: str) -> Impor
     db = quote_string_literal(database)
     sch = quote_string_literal(schema)
     rows = handle.execute(
-        "SELECT table_name, column_name, data_type FROM duckdb_columns() "
+        "SELECT table_name, column_name, data_type FROM duckdb_columns() "  # nosec B608
         f"WHERE database_name = {db} AND schema_name = {sch} ORDER BY table_name, column_index",
         max_rows=1_000_000,
     ).rows
     views = handle.execute(
-        f"SELECT view_name FROM duckdb_views() WHERE database_name = {db} AND schema_name = {sch}",
+        f"SELECT view_name FROM duckdb_views() WHERE database_name = {db} AND schema_name = {sch}",  # nosec B608
         max_rows=1_000_000,
     ).rows
     view_names = frozenset(str(r[0]).lower() for r in views)

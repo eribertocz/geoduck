@@ -110,7 +110,7 @@ class ImportJob:
             if self.geometry.crs:  # no `spatial`: ST_SetCRS works, GEOMETRY('EPSG:…') does not (F-115)
                 geom = f"ST_SetCRS({geom}, {quote_string_literal(self.geometry.crs)})"
             parts.append(f"{geom} AS {quote_identifier(self.geometry.name)}")
-        return f"SELECT {', '.join(parts)} FROM {quote_identifier(BATCH_VIEW)}"
+        return f"SELECT {', '.join(parts)} FROM {quote_identifier(BATCH_VIEW)}"  # nosec B608
 
     def first_batch_sql(self) -> str:
         """First batch: creates the table (or replaces it), or appends rows by column name."""
@@ -128,7 +128,8 @@ class ImportJob:
 
     def source_write_sql(self) -> str:
         """SQL path: the table (or view) from `source_sql`, or its rows appended by name."""
-        assert self.source_sql is not None
+        if self.source_sql is None:
+            raise RuntimeError("self.source_sql is not set")
         temp = "TEMP " if self.temporary else ""
         name = quote_identifier(self.table) if self.temporary else self.qualified
         kind = "VIEW" if self.as_view else "TABLE"

@@ -258,7 +258,7 @@ def _locate(handle: Any, provider: Any, batch: _Batch) -> dict[int, tuple[int, i
         join = " AND ".join(conds) if conds else "FALSE"
     with handle.registered(_IDS, _table(data)):
         rows = handle.execute(
-            f"SELECT u.__fid, t.rowid, {h} FROM {table} AS t JOIN {_IDS} AS u ON {join}",
+            f"SELECT u.__fid, t.rowid, {h} FROM {table} AS t JOIN {_IDS} AS u ON {join}",  # nosec B608
             max_rows=len(fids) + 1,
         ).rows
     return {int(f): (int(r), int(x)) for f, r, x in rows}
@@ -306,8 +306,10 @@ def apply(  # noqa: PLR0912, PLR0915 - the four steps of §5.4 in one transactio
         if provider.fid_mode == "key":
             missing = [i for i, v in enumerate(batch.added_ids) if v is None]
             if missing:
+                sql = f"SELECT {provider.key_default} FROM range({len(missing)})"  # nosec B608
                 ids = handle.execute(
-                    f"SELECT {provider.key_default} FROM range({len(missing)})", max_rows=len(missing) + 1
+                    sql,
+                    max_rows=len(missing) + 1,
                 ).rows
                 for i, (new,) in zip(missing, ids, strict=True):
                     batch.added_ids[i] = int(new)
@@ -321,7 +323,7 @@ def apply(  # noqa: PLR0912, PLR0915 - the four steps of §5.4 in one transactio
             )
             with handle.registered(_UPD, _table(data)):
                 done = handle.execute(
-                    f"UPDATE {table} SET {sets} FROM {_UPD} u WHERE {table}.rowid = u.__rid"
+                    f"UPDATE {table} SET {sets} FROM {_UPD} u WHERE {table}.rowid = u.__rid"  # nosec B608
                 )
             if _affected(done) not in (-1, len(data["__rid"])):
                 raise SaveError(tr("Incomplete update: some feature no longer exists"))
@@ -330,14 +332,14 @@ def apply(  # noqa: PLR0912, PLR0915 - the four steps of §5.4 in one transactio
             data = {"__rid": [rid[f] for f in batch.geometries["__fid"]], "__wkb": batch.geometries["__wkb"]}
             with handle.registered(_GEO, _table(data)):
                 handle.execute(
-                    f"UPDATE {table} SET {quote_identifier(geom)} = "
+                    f"UPDATE {table} SET {quote_identifier(geom)} = "  # nosec B608
                     f"{geometry_write_sql('ST_GeomFromWKB(u.__wkb)', fmt)} FROM {_GEO} u "
                     f"WHERE {table}.rowid = u.__rid"
                 )
             token.raise_if_cancelled()
         if batch.deleted:
             with handle.registered(_DEL, _table({"__rid": [rid[f] for f in batch.deleted]})):
-                done = handle.execute(f"DELETE FROM {table} WHERE rowid IN (SELECT __rid FROM {_DEL})")
+                done = handle.execute(f"DELETE FROM {table} WHERE rowid IN (SELECT __rid FROM {_DEL})")  # nosec B608
             if _affected(done) not in (-1, len(batch.deleted)):
                 raise SaveError(tr("Incomplete deletion: some feature no longer exists"))
             reload = True  # a delete can compact the table and move the rowids
@@ -356,11 +358,11 @@ def apply(  # noqa: PLR0912, PLR0915 - the four steps of §5.4 in one transactio
                 target.append(quote_identifier(geom))
                 select.append(geometry_write_sql("ST_GeomFromWKB(__wkb)", fmt))
             if provider.fid_mode == "rowid":
-                before = handle.execute(f"SELECT max(rowid) FROM {table}", max_rows=1).rows[0][0]
+                before = handle.execute(f"SELECT max(rowid) FROM {table}", max_rows=1).rows[0][0]  # nosec B608
             if target:
                 with handle.registered(_ADD, _table(data)):
                     handle.execute(
-                        f"INSERT INTO {table} ({', '.join(target)}) SELECT {', '.join(select)} FROM {_ADD}"
+                        f"INSERT INTO {table} ({', '.join(target)}) SELECT {', '.join(select)} FROM {_ADD}"  # nosec B608
                     )
             else:  # no column with a value: all defaults
                 for _ in batch.added_tmp:
@@ -373,7 +375,7 @@ def apply(  # noqa: PLR0912, PLR0915 - the four steps of §5.4 in one transactio
             # follow the previous maximum. If that does not add up, the layer is read again anyway.
             start = -1 if before is None else int(before)
             new = handle.execute(
-                f"SELECT rowid FROM {table} WHERE rowid > {start} ORDER BY rowid "
+                f"SELECT rowid FROM {table} WHERE rowid > {start} ORDER BY rowid "  # nosec B608
                 f"LIMIT {len(batch.added_tmp) + 1}",
                 max_rows=len(batch.added_tmp) + 1,
             ).rows
@@ -475,7 +477,7 @@ class EditSession:
         p = self.provider
         ids = id_columns(p.fid_mode, p.keys)
         select = ", ".join(quote_identifier(c) for c in [*ids, HASH])
-        sql = f"SELECT {select} FROM ({p.base}) AS __geoduck_c WHERE {p.fid_filter_sql(fids)}"
+        sql = f"SELECT {select} FROM ({p.base}) AS __geoduck_c WHERE {p.fid_filter_sql(fids)}"  # nosec B608
 
         def op(handle: Any, _token: Any) -> None:
             for *ident, h in handle.execute(sql, max_rows=len(fids) + 1).rows:

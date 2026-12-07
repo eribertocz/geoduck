@@ -25,7 +25,7 @@ GeoDuck is a desktop plugin for **QGIS 3 and QGIS 4**, written in Python, that b
 |---|---|---|
 | `0.11.0a1` — Performance | On-demand results, cancel anything, bounded memory, no UI freezes, spatial index, built-in user guide ([measured numbers](docs/performance.md)) | Published (pre-release) |
 | `0.12.0a1` — Reliability & distribution | Crash recovery, safety prompts, recent databases, clean uninstall, tested on Windows | Published (pre-release) |
-| `0.13.0a1` — Public Alpha | Public repository, guide online, filters as plain SQL, plugins.qgis.org | Ready, pending release |
+| `0.13.0a2` — Public Alpha | Public repository, guide online, filters as plain SQL, plugins.qgis.org | Ready, pending release |
 
 The full roadmap is in [`spec/docs/roadmap.md`](spec/docs/roadmap.md); published versions are in
 [Releases](https://github.com/eribertocz/geoduck/releases). What changed in each version:

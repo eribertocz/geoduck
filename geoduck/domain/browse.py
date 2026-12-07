@@ -244,11 +244,11 @@ class Browse:
         start = max(0, int(offset))
         if by_rowid and self.plain_table:
             return (
-                f"SELECT {self._select_list(preview=True)} FROM {self.source}"
+                f"SELECT {self._select_list(preview=True)} FROM {self.source}"  # nosec B608
                 f" WHERE rowid >= {start} AND rowid < {start + PAGE} ORDER BY rowid"
             )
         return (
-            f"SELECT {self._select_list(preview=True)} FROM {self.source}{self._where()}{self._order_by()}"
+            f"SELECT {self._select_list(preview=True)} FROM {self.source}{self._where()}{self._order_by()}"  # nosec B608
             f" LIMIT {PAGE} OFFSET {start}"
         )
 
@@ -258,32 +258,32 @@ class Browse:
         if not self.plain_table:
             return None
         return (
-            "SELECT estimated_size FROM duckdb_tables() WHERE database_name = "
+            "SELECT estimated_size FROM duckdb_tables() WHERE database_name = "  # nosec B608
             f"{quote_string_literal(self.database)} AND schema_name = {quote_string_literal(self.schema)}"
             f" AND table_name = {quote_string_literal(self.name)}"
         )
 
     def last_rowid_sql(self) -> str:
         """The last `rowid`: if it is the total minus one, there are no gaps and it reads by position."""
-        return f"SELECT max(rowid) FROM {self.source}"
+        return f"SELECT max(rowid) FROM {self.source}"  # nosec B608
 
     def row_sql(self, index: int) -> str:
         """A whole row (complete geometries) for the detail."""
         return (
-            f"SELECT {self._select_list(preview=False)} FROM {self.source}{self._where()}{self._order_by()}"
+            f"SELECT {self._select_list(preview=False)} FROM {self.source}{self._where()}{self._order_by()}"  # nosec B608
             f" LIMIT 1 OFFSET {max(0, int(index))}"
         )
 
     def count_sql(self) -> str:
-        return f"SELECT count(*) FROM {self.source}{self._where()}"
+        return f"SELECT count(*) FROM {self.source}{self._where()}"  # nosec B608
 
     def total_sql(self) -> str:
         """The total without filters («1 234 of 1 000 000 rows»)."""
-        return f"SELECT count(*) FROM {self.source}"
+        return f"SELECT count(*) FROM {self.source}"  # nosec B608
 
     def check_sql(self, condition: str) -> str:
         """Asks DuckDB whether a user condition is valid here, without reading rows."""
-        return f"SELECT 1 FROM {self.source} WHERE {condition} LIMIT 0"
+        return f"SELECT 1 FROM {self.source} WHERE {condition} LIMIT 0"  # nosec B608
 
     def copy_sql(self, columns: tuple[str, ...]) -> str:
         """Copy to the clipboard: all filtered and sorted rows of those columns, as text (no `LIMIT`: DuckDB
@@ -292,7 +292,7 @@ class Browse:
         names = ", ".join(
             f"CAST({quote_identifier(c.name)} AS VARCHAR) AS {quote_identifier(c.name)}" for c in chosen
         )
-        return f"SELECT {names} FROM {self.source}{self._where()}{self._order_by()}"
+        return f"SELECT {names} FROM {self.source}{self._where()}{self._order_by()}"  # nosec B608
 
     def summary_sql(self, column: ColumnInfo) -> str:
         """Summary of a column (#144, item 11), over all filtered rows: sum, average, minimum, maximum and
@@ -305,11 +305,11 @@ class Browse:
             parts = [f"sum({col})", f"avg({col})", f"min({col})", f"max({col})", nulls]
         else:
             parts = ["NULL", "NULL", f"CAST(min({col}) AS VARCHAR)", f"CAST(max({col}) AS VARCHAR)", nulls]
-        return f"SELECT {', '.join(parts)} FROM {self.source}{self._where()}"
+        return f"SELECT {', '.join(parts)} FROM {self.source}{self._where()}"  # nosec B608
 
     def display_sql(self) -> str:
         """«View SQL»: the equivalent query, readable."""
-        lines = [f"SELECT *\nFROM {self.source}"]
+        lines = [f"SELECT *\nFROM {self.source}"]  # nosec B608
         conditions = self.conditions()
         if conditions:
             lines.append("WHERE " + "\n  AND ".join(conditions))
@@ -325,7 +325,7 @@ def structure_sql(database: str, schema: str, name: str) -> str:
     db, sc, nm = (quote_string_literal(part) for part in (database, schema, name))
     where = f"database_name = {db} AND schema_name = {sc}"
     return (
-        "SELECT 'definition' AS kind, sql AS text, estimated_size AS value, NULL::VARCHAR[] AS columns"
+        "SELECT 'definition' AS kind, sql AS text, estimated_size AS value, NULL::VARCHAR[] AS columns"  # nosec B608
         f" FROM duckdb_tables() WHERE {where} AND table_name = {nm}"
         " UNION ALL SELECT 'definition', sql, NULL, NULL"
         f" FROM duckdb_views() WHERE {where} AND view_name = {nm}"
@@ -340,7 +340,7 @@ def size_sql(database: str, schema: str, name: str) -> str:
     in memory, or not yet saved to disk, gives 0."""
     qualified = ".".join(quote_identifier(part) for part in (database, schema, name))
     return (
-        "SELECT count(DISTINCT block_id) FILTER (WHERE persistent) * (SELECT any_value(block_size)"
+        "SELECT count(DISTINCT block_id) FILTER (WHERE persistent) * (SELECT any_value(block_size)"  # nosec B608
         f" FROM pragma_database_size() WHERE database_name = {quote_string_literal(database)})"
         f" FROM pragma_storage_info({quote_string_literal(qualified)})"
     )

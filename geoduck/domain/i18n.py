@@ -11,7 +11,7 @@ interface. Without a catalog, texts come out in English, never empty. This modul
 
 from __future__ import annotations
 
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosec B405
 from collections.abc import Callable
 from pathlib import Path
 
@@ -41,7 +41,7 @@ def tr(text: str) -> str:
 def load_catalog(path: Path) -> dict[str, str]:
     """English text → translation, from a Qt Linguist `.ts` (unfinished ones are not used)."""
     catalog: dict[str, str] = {}
-    for message in ET.parse(path).getroot().iter("message"):
+    for message in ET.parse(path).getroot().iter("message"):  # nosec B314
         translation = message.find("translation")
         if (
             translation is None

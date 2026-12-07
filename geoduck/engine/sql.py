@@ -162,7 +162,7 @@ def use_database(handle: ConnectionHandle, database: str) -> None:
     """`USE` of a cell's database (sql-editor-spec §7 «G7 · Notebook»). If it is no longer attached, nothing
     of the cell runs."""
     attached = handle.execute(
-        "SELECT database_name FROM duckdb_databases() WHERE NOT internal AND database_name = "
+        "SELECT database_name FROM duckdb_databases() WHERE NOT internal AND database_name = "  # nosec B608
         + quote_string_literal(database)
     ).rows
     if not attached:

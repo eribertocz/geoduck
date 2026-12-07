@@ -718,7 +718,8 @@ class SessionCoordinator:
             if self._recovering:
                 raise SessionStateError(tr("A recovery is already in progress"))
             engine = self._engine
-            assert engine is not None
+            if engine is None:
+                raise RuntimeError("engine is not set")
             self._recovering = True
         else:
             engine = self._require_ready(tr("roll back the transaction"))

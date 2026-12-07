@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Any
 
-__version__ = "0.13.0a1"
+__version__ = "0.13.0a2"
 
 
 def classFactory(iface: Any) -> Any:  # noqa: N802 - name required by QGIS

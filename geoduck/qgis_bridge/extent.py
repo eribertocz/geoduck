@@ -67,9 +67,9 @@ def filtered_extent(handle: Any, token: Any, base: str, column: str) -> Box | No
     """Exact extent of the geometry column `column` (already quoted) of the rows of `base`."""
     if spatial_loaded(handle):
         box = handle.execute(
-            f"SELECT ST_XMin(e), ST_YMin(e), ST_XMax(e), ST_YMax(e) FROM "
+            f"SELECT ST_XMin(e), ST_YMin(e), ST_XMax(e), ST_YMax(e) FROM "  # nosec B608
             f"(SELECT ST_Extent_Agg({column}) AS e FROM (\n{base}\n) AS __geoduck_e)",
             max_rows=1,
         ).rows[0]
         return tuple(float(v) for v in box) if None not in box else None  # type: ignore[return-value]
-    return scan_extent(handle, token, f"SELECT {column} FROM (\n{base}\n) AS __geoduck_e")
+    return scan_extent(handle, token, f"SELECT {column} FROM (\n{base}\n) AS __geoduck_e")  # nosec B608

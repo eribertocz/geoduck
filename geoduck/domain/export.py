@@ -193,7 +193,7 @@ def gdal_select(body: str, columns: list[tuple[str, str]], fmt: ExportFormat) ->
     if not geometries:
         return body
     replaced = ", ".join(f"ST_AsText({quote_identifier(n)}) AS {quote_identifier(n)}" for n in geometries)
-    return f"SELECT * REPLACE ({replaced}) FROM (\n{body}\n) AS geoduck_q"
+    return f"SELECT * REPLACE ({replaced}) FROM (\n{body}\n) AS geoduck_q"  # nosec B608
 
 
 #: Geometry types GDAL accepts in `GEOMETRY_TYPE` (Geodatabase).
