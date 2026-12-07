@@ -392,7 +392,7 @@ def _direct_job(  # noqa: PLR0917 - what `plan_layer` already decided
     subset = layer.subsetString().strip()
     expected = None
     if subset:  # the QGIS filter, as the user wrote it; if DuckDB gives other rows, it fails (§5.4)
-        sql = f"SELECT * FROM ({sql}) AS __geoduck_layer WHERE {subset}"
+        sql = f"SELECT * FROM ({sql}) AS __geoduck_layer WHERE {subset}"  # nosec B608
     count = int(layer.featureCount())
     if (subset or reader in (Reader.CSV, Reader.JSON)) and count >= 0:
         # CSV and JSON: QGIS and DuckDB can read the file differently; if they give other rows, QGIS reads
@@ -424,7 +424,7 @@ def _connected_sql(
         if geometry.crs:
             geom = f"ST_SetCRS({geom}, {quote_string_literal(geometry.crs)})"
         parts.append(f"{geom} AS {quote_identifier(geometry.name)}")
-    select = f"SELECT {', '.join(parts)} FROM ({provider.base}) AS __geoduck_layer"
+    select = f"SELECT {', '.join(parts)} FROM ({provider.base}) AS __geoduck_layer"  # nosec B608
     if fids is None:
         return select, None
     # Like `fid_filter_sql`: in `map` mode, the key values; in the others, the FID
@@ -444,11 +444,11 @@ def _parquet_sql(path: str, geometry: ImportGeometry | None) -> str:
     F-118)."""
     source = f"read_parquet({quote_string_literal(path)})"
     if geometry is None:
-        return f"SELECT * FROM {source}"
+        return f"SELECT * FROM {source}"  # nosec B608
     geo = json.loads((_parquet_metadata(path) or {})[b"geo"])
     column = quote_identifier(str(geo.get("primary_column") or "geometry"))
     value = f"ST_SetCRS({column}, {quote_string_literal(geometry.crs)})" if geometry.crs else column
-    return f"SELECT * EXCLUDE ({column}), {value} AS {quote_identifier(geometry.name)} FROM {source}"
+    return f"SELECT * EXCLUDE ({column}), {value} AS {quote_identifier(geometry.name)} FROM {source}"  # nosec B608
 
 
 # -- background read ------------------------------------------------------------------------

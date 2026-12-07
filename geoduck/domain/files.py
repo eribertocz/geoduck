@@ -197,21 +197,22 @@ def select_sql(item: FileLayer, *, without_crs: bool = False) -> str:
     source = reader_sql(item)
     column = item.geometry_column
     if column is None or (not without_crs and not item.crs):
-        return f"SELECT * FROM {source}"
+        return f"SELECT * FROM {source}"  # nosec B608
     name = quote_identifier(column)
     if without_crs:
         value = f"CAST({name} AS GEOMETRY)"
     else:
-        assert item.crs is not None
+        if item.crs is None:
+            raise RuntimeError("item.crs is not set")
         value = f"ST_SetCRS({name}, {quote_string_literal(item.crs)})"
-    return f"SELECT * REPLACE ({value} AS {name}) FROM {source}"
+    return f"SELECT * REPLACE ({value} AS {name}) FROM {source}"  # nosec B608
 
 
 def editor_sql(item: FileLayer) -> str:
     """What a file dropped on the editor writes there: its read, without running it."""
     if item.reader is Reader.ARROW:
         return ""  # DuckDB does not read Arrow without PyArrow: it is imported with «Import files…»
-    return f"SELECT * FROM {reader_sql(item)}"
+    return f"SELECT * FROM {reader_sql(item)}"  # nosec B608
 
 
 def editor_sql_for_path(path: str) -> str:
@@ -220,7 +221,7 @@ def editor_sql_for_path(path: str) -> str:
     fmt = format_for(path)
     real = source_path(path)
     if fmt.reader is Reader.GDAL:
-        return f"SELECT * FROM {gdal_read(vsi_path(real), None)}"
+        return f"SELECT * FROM {gdal_read(vsi_path(real), None)}"  # nosec B608
     return editor_sql(FileLayer(real, fmt.key, os.path.basename(real)))
 
 

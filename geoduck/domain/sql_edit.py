@@ -468,7 +468,7 @@ def signature_sql(name: str) -> str:
     from geoduck.domain.sql_text import quote_string_literal  # noqa: PLC0415
 
     return (
-        "SELECT function_name, parameters, parameter_types, varargs, return_type, description "
+        "SELECT function_name, parameters, parameter_types, varargs, return_type, description "  # nosec B608
         f"FROM duckdb_functions() WHERE lower(function_name) = lower({quote_string_literal(name)}) "
         "AND function_type IN ('scalar', 'aggregate', 'macro', 'table', 'table_macro') LIMIT 64"
     )

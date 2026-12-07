@@ -187,13 +187,15 @@ class CatalogSnapshot:
     @property
     def root_database(self) -> AttachedDatabase:
         db = self.get(self.root)
-        assert db is not None  # guaranteed by __post_init__
+        if db is None:
+            raise RuntimeError("db is not set")
         return db
 
     @property
     def default_database(self) -> AttachedDatabase:
         db = self.get(self.default)
-        assert db is not None  # guaranteed by __post_init__
+        if db is None:
+            raise RuntimeError("db is not set")
         return db
 
     @property

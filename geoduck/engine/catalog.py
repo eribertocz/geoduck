@@ -138,7 +138,7 @@ def read_columns(handle: ConnectionHandle, database: str, schema: str, name: str
         for col, value in (("database_name", database), ("schema_name", schema), ("table_name", name))
     )
     out = handle.execute(
-        f"SELECT column_name, data_type, is_nullable FROM duckdb_columns() WHERE {where} "
+        f"SELECT column_name, data_type, is_nullable FROM duckdb_columns() WHERE {where} "  # nosec B608
         "ORDER BY column_index",
         max_rows=COLUMN_LIMIT,
     )
@@ -149,7 +149,7 @@ def read_columns(handle: ConnectionHandle, database: str, schema: str, name: str
     if not out.rows:  # a table or view always has columns: the object no longer exists
         raise EngineError(tr("{0}.{1}.{2} no longer exists").format(database, schema, name))
     keys = handle.execute(
-        "SELECT unnest(constraint_column_names) FROM duckdb_constraints() "
+        "SELECT unnest(constraint_column_names) FROM duckdb_constraints() "  # nosec B608
         f"WHERE {where} AND constraint_type = 'PRIMARY KEY'",
         max_rows=COLUMN_LIMIT,
     )

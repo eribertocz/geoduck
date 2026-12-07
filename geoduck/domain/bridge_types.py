@@ -312,7 +312,7 @@ def build_load_plan(
             flag = UNREADABLE
             select.append(f"({col} IS NOT NULL AND {read} IS NULL) AS {quote_identifier(flag)}")
     body = strip_terminator(inner_sql)
-    sql = f"SELECT {', '.join(select) or '*'} FROM (\n{body}\n) AS __geoduck_q"  # \n: ends a final `--`
+    sql = f"SELECT {', '.join(select) or '*'} FROM (\n{body}\n) AS __geoduck_q"  # \n: ends a final `--`  # nosec B608
     candidates = tuple((n, fmt) for n, t in columns if (fmt := candidate_format(t)) is not None)
     return LoadPlan(
         sql,

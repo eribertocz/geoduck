@@ -141,14 +141,16 @@ class MemoryLoad:
         if self._offset >= batch.num_rows:
             self._batch = None
         plan = self._plan
-        assert plan is not None
+        if plan is None:
+            raise RuntimeError("plan is not set")
         piece = strip_unreadable(piece, plan, self._rows)
         names = piece.schema.names
         columns = [column_converter(f.kind)(piece.column(names.index(f.name))) for f in plan.fields]
         wkbs = piece.column(names.index(plan.geometry.name)).to_pylist() if plan.geometry else None
         if self._layers is None:
             self._create_layers(piece)
-        assert self._layers is not None
+        if self._layers is None:
+            raise RuntimeError("self._layers is not set")
         fields = self._layers.fields
         features = []
         for i in range(piece.num_rows):
@@ -169,7 +171,8 @@ class MemoryLoad:
 
     def _create_layers(self, piece: Any) -> None:
         plan = self._plan
-        assert plan is not None
+        if plan is None:
+            raise RuntimeError("plan is not set")
         crs = QgsCoordinateReferenceSystem()
         if plan.geometry is not None:
             # Always explicit: without CRS, QGIS would silently assign a default one (C4).

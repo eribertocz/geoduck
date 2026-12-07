@@ -1984,7 +1984,8 @@ class DataGrid(QWidget):
         """The whole result (or those whole columns), no row cap: DuckDB writes the text in the background and
         it arrives ready for the clipboard."""
         browse = self.browse
-        assert browse is not None
+        if browse is None:
+            raise RuntimeError("browse is not set")
         if self._copy_fn is None:
             return
         rows = self.total

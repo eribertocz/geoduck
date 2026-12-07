@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 import os
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosec B405
 from collections.abc import Callable
 from typing import Any
 
@@ -41,7 +41,7 @@ def layer_ids(data: QMimeData) -> list[str]:
         return []
     raw = bytes(data.data(LAYERS_MIME)).decode("utf-8", "replace")
     try:
-        root = ET.fromstring(raw)
+        root = ET.fromstring(raw)  # nosec B314
     except ET.ParseError:
         return []
     found: list[str] = []
@@ -111,7 +111,7 @@ def place_job(place: Place) -> dict[str, Any]:
     """Loading a whole table or view (like «Load into QGIS» unfiltered: a «Connected» one is editable)."""
     parts = (place.database, place.schema, place.name)
     return {
-        "sql": "SELECT * FROM " + ".".join(quote_identifier(part) for part in parts),
+        "sql": "SELECT * FROM " + ".".join(quote_identifier(part) for part in parts),  # nosec B608
         "name": place.name,
         "source": parts,
         "source_kind": "view" if place.kind == VIEW else "table",

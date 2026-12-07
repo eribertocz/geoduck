@@ -976,7 +976,8 @@ class QueryPage(QWidget):
             self._update_range(None)
             return
         preview = result.preview
-        assert preview is not None
+        if preview is None:
+            raise RuntimeError("preview is not set")
         self.stack.setCurrentWidget(self.data)
         self.summary.setText("")  # the summary goes in the footer, as in the table tab
         browse = self._browses.get(id(result))

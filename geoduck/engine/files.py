@@ -62,7 +62,7 @@ def _crs_of(crs: Any) -> str | None:
 
 
 def _geometry_columns(handle: ConnectionHandle, source: str) -> list[tuple[str, str]]:
-    rows = handle.execute(f"DESCRIBE SELECT * FROM {source}", max_rows=10_000).rows
+    rows = handle.execute(f"DESCRIBE SELECT * FROM {source}", max_rows=10_000).rows  # nosec B608
     return [(str(r[0]), str(r[1])) for r in rows if is_geometry_type(str(r[1]))]
 
 
@@ -76,11 +76,13 @@ def _crs_from_type(kind: str) -> str | None:
 
 def _scan_parquet(handle: ConnectionHandle, item: FileLayer) -> FileLayer:
     path = quote_string_literal(item.path)
-    rows = handle.execute(f"SELECT sum(num_rows) FROM parquet_file_metadata({path})", max_rows=1).rows
+    rows = handle.execute(f"SELECT sum(num_rows) FROM parquet_file_metadata({path})", max_rows=1).rows  # nosec B608
     count = int(str(rows[0][0])) if rows and rows[0][0] is not None else -1
     geo: dict[str, Any] = {}
+    sql = f"SELECT decode(value) FROM parquet_kv_metadata({path}) WHERE decode(key) = 'geo'"  # nosec B608
     meta = handle.execute(
-        f"SELECT decode(value) FROM parquet_kv_metadata({path}) WHERE decode(key) = 'geo'", max_rows=1
+        sql,
+        max_rows=1,
     ).rows
     if meta and meta[0][0]:
         try:
@@ -123,7 +125,7 @@ def _scan_arrow(handle: ConnectionHandle, item: FileLayer) -> FileLayer:
 
 def _scan_gdal(handle: ConnectionHandle, item: FileLayer) -> list[FileLayer]:
     source = vsi_path(item.path)
-    rows = handle.execute(f"SELECT layers FROM ST_Read_Meta({quote_string_literal(source)})", max_rows=1).rows
+    rows = handle.execute(f"SELECT layers FROM ST_Read_Meta({quote_string_literal(source)})", max_rows=1).rows  # nosec B608
     meta: Any = rows[0][0] if rows else None
     layers: list[Any] = list(meta or [])
     if not layers and item.format == "gdb":
@@ -162,7 +164,7 @@ def _scan_gdal(handle: ConnectionHandle, item: FileLayer) -> list[FileLayer]:
             column, ctype = geometries[0]
             if not kind:  # GDAL does not declare it (e.g. DuckDB wrote it): the first geometry says it
                 sample = handle.execute(
-                    f"SELECT ST_GeometryType({_ident(column)}) FROM {gdal_read(source, name or None)} "
+                    f"SELECT ST_GeometryType({_ident(column)}) FROM {gdal_read(source, name or None)} "  # nosec B608
                     f"WHERE {_ident(column)} IS NOT NULL LIMIT 1",
                     max_rows=1,
                 ).rows
@@ -183,7 +185,7 @@ def _gdb_layers(handle: ConnectionHandle, folder: str) -> list[dict[str, Any]]:
     catalog = os.path.join(folder, "a00000001.gdbtable")
     if not os.path.isfile(catalog):
         return []
-    rows = handle.execute(f"SELECT Name FROM {gdal_read(catalog, None)}", max_rows=10_000).rows
+    rows = handle.execute(f"SELECT Name FROM {gdal_read(catalog, None)}", max_rows=10_000).rows  # nosec B608
     return [{"name": str(r[0])} for r in rows if r[0] and not str(r[0]).upper().startswith("GDB_")]
 
 

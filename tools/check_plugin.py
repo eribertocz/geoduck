@@ -21,12 +21,6 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-BANDIT_CRITICAL = {
-    "B102", "B103", "B105", "B106", "B107", "B111", "B201", "B202", "B301", "B302", "B304", "B305",
-    "B306", "B307", "B312", "B321", "B323", "B401", "B402", "B412", "B413", "B501", "B502", "B503",
-    "B505", "B506", "B507", "B601", "B602", "B604", "B605", "B609", "B610", "B611", "B612", "B613",
-    "B615", "B701",
-}  # fmt: skip
 SECRETS_WARNING = {"Base64 High Entropy String", "Hex High Entropy String", "Secret Keyword"}
 SECRETS_INFO = {"Public IP (ipv4)"}
 FLAKE8_CRITICAL = "E901,E902,E999,F821,F823,F831"
@@ -48,12 +42,10 @@ def run(args: list[str], cwd: Path) -> str:
 def bandit(root: Path) -> tuple[list[str], collections.Counter[str]]:
     report = json.loads(run([tool("bandit"), "-r", "geoduck", "-f", "json", "-q"], root) or "{}")
     results = report.get("results", [])
-    critical = [
-        f"Bandit {r['test_id']} {r['filename']}:{r['line_number']}"
-        for r in results
-        if r["test_id"] in BANDIT_CRITICAL
-    ]
-    return critical, collections.Counter(r["test_id"] for r in results if r["test_id"] not in BANDIT_CRITICAL)
+    critical = [f"Bandit {r['test_id']} {r['filename']}:{r['line_number']}" for r in results]
+    # plugins.qgis.org also blocks on B101 (assert) and B608 (SQL built from strings): every Bandit finding
+    # is critical here; reviewed SQL builders carry `# nosec B608`.
+    return critical, collections.Counter()
 
 
 def secrets(root: Path) -> tuple[list[str], collections.Counter[str]]:

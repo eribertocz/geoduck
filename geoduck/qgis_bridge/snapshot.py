@@ -240,7 +240,7 @@ class _Writer:
         # All dimensions present (spatial-spec §6): Z/M if any geometry has it
         z, m = int(any(d in (1, 3) for d in dims)), int(any(d in (2, 3) for d in dims))
         self.ds.ExecuteSQL(
-            f"UPDATE gpkg_geometry_columns SET geometry_type_name = '{name}', z = {z}, m = {m} "
+            f"UPDATE gpkg_geometry_columns SET geometry_type_name = '{name}', z = {z}, m = {m} "  # nosec B608
             "WHERE table_name = 'datos'"
         )
 
@@ -319,7 +319,8 @@ class SnapshotLoad:
         def on_batch(batch: pa.RecordBatch) -> None:  # worker thread
             if self._cancelled.is_set():
                 raise LoadCancelledError(tr("Loading cancelled"))
-            assert self._writer is not None
+            if self._writer is None:
+                raise RuntimeError("self._writer is not set")
             gdal.PushErrorHandler("CPLQuietErrorHandler")  # this thread's own: it does not touch QGIS
             try:
                 self._writer.write(reproject(batch, self._writer))

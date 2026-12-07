@@ -1,5 +1,9 @@
 # What's new
 
+## 0.13.0a2
+
+- Fixes for the plugins.qgis.org review; no changes in what you see.
+
 ## 0.13.0a1
 
 - **GeoDuck is open source**: the code and this guide are public on GitHub.

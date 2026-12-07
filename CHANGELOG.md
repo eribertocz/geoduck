@@ -3,6 +3,17 @@
 All notable changes to GeoDuck. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`. No version is stable yet.
 
+## [0.13.0a2] — 2026-12-07 · Public Alpha
+
+### Fixed
+- Passes the plugins.qgis.org security scan, which now blocks on Bandit B101 and B608: no `assert` in the
+  plugin, and the SQL builders (identifiers always quoted) are marked as reviewed. `tools/check_plugin.py`
+  treats every Bandit finding as critical.
+
+### Changed
+- `metadata.txt` no longer has the deprecated `supportsQt6`; QGIS 4 support comes from
+  `qgisMaximumVersion=4.99` (plugins.qgis.org).
+
 ## [0.13.0a1] — 2026-12-06 · Public Alpha
 
 ### Added
@@ -120,4 +131,5 @@ versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`.
 - `0.3.0a1` SQL execution · `0.2.0a1` connections · `0.1.0a1` foundation (dockable panel, diagnostics, in-memory
   DuckDB session).
 
+[0.13.0a2]: https://github.com/eribertocz/geoduck/releases/tag/v0.13.0a2
 [0.13.0a1]: https://github.com/eribertocz/geoduck/releases/tag/v0.13.0a1

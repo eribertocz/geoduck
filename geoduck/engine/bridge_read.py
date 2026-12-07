@@ -34,7 +34,7 @@ class LoadOutcome:
 def describe_query(handle: ConnectionHandle, sql: str) -> list[tuple[str, str]]:
     """Columns and types of a query without running it (`DESCRIBE` only binds it)."""
     body = strip_terminator(sql)
-    out = handle.execute(f"DESCRIBE SELECT * FROM (\n{body}\n) AS __geoduck_q", max_rows=_MAX_COLUMNS)
+    out = handle.execute(f"DESCRIBE SELECT * FROM (\n{body}\n) AS __geoduck_q", max_rows=_MAX_COLUMNS)  # nosec B608
     return [(str(r[0]), str(r[1])) for r in out.rows]
 
 

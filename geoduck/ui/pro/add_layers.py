@@ -666,7 +666,8 @@ class AddLayers:
             self._finish()
             return
         index = waiting[0]
-        assert self.request is not None
+        if self.request is None:
+            raise RuntimeError("self.request is not set")
         fallback = bool(self.states[index].get("fallback"))
         single = dataclasses.replace(
             self.request,
@@ -934,7 +935,8 @@ class AddLayers:
         window.show_progress()
         view = window.timeline
         view.clear()
-        assert self.request is not None
+        if self.request is None:
+            raise RuntimeError("self.request is not set")
         self.timeline_rows = [
             view.add_row(self.states[i]["name"], on_remove=lambda _c=False, index=i: self.remove(index))
             for i in range(len(self.request.items))
@@ -951,15 +953,18 @@ class AddLayers:
         self._clock.start()
         self._refresh()
 
+    def _request(self) -> SendRequest:
+        if self.request is None:
+            raise RuntimeError("self.request is not set")
+        return self.request
+
     def _candidate(self, index: int) -> SendCandidate:
-        assert self.request is not None
-        item = self.request.items[index]
+        item = self._request().items[index]
         return next(x for x in self._candidates if x.layer_id == item.layer_id)
 
     def _route(self, index: int) -> tuple[bool, str]:
         """A layer's path and why, in one sentence (workspace-pro-spec §9): (direct, reason)."""
-        assert self.request is not None
-        request = self.request
+        request = self._request()
         c = self._candidate(index)
         fallback = bool(self.states[index].get("fallback"))
         reproject = request.reproject_to is not None
@@ -995,8 +1000,7 @@ class AddLayers:
 
     def _steps(self, index: int) -> list[Step]:  # noqa: PLR0912, PLR0915 - one step per state, in order
         """A layer's steps: source and filter → read (⚡ DuckDB or QGIS and why) → copy → target."""
-        assert self.request is not None
-        request = self.request
+        request = self._request()
         s = self.states[index]
         c = self._candidate(index)
         item = request.items[index]

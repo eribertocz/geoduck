@@ -197,18 +197,18 @@ def base_sql(  # noqa: PLR0917 - the URI pieces that define the query
     hashed = editable and fid in ("key", "map", "rowid")
     extra = f"{row_hash_sql(columns)} AS {quote_identifier(HASH)}, " if hashed else ""
     if fid == "key" and key:
-        numbered = f"SELECT {quote_identifier(key)} AS {fid_col}, {extra}* FROM (\n{body}\n) AS __geoduck_s"
+        numbered = f"SELECT {quote_identifier(key)} AS {fid_col}, {extra}* FROM (\n{body}\n) AS __geoduck_s"  # nosec B608
     elif fid == "map" and keys:
         ident = ", ".join(
             f"{quote_identifier(k)} AS {quote_identifier(key_alias(i))}" for i, k in enumerate(keys)
         )
-        numbered = f"SELECT {ident}, {extra}* FROM (\n{body}\n) AS __geoduck_s"
+        numbered = f"SELECT {ident}, {extra}* FROM (\n{body}\n) AS __geoduck_s"  # nosec B608
     elif fid == "rowid" and source:
-        numbered = f"SELECT rowid AS {fid_col}, {extra}* FROM {source}"
+        numbered = f"SELECT rowid AS {fid_col}, {extra}* FROM {source}"  # nosec B608
     else:
         content, order = content_fid_sql(columns)
         ident = f"{content} AS {fid_col}, {order} AS {quote_identifier(ORD)}"
-        numbered = f"SELECT {ident}, * FROM (\n{body}\n) AS __geoduck_s"
+        numbered = f"SELECT {ident}, * FROM (\n{body}\n) AS __geoduck_s"  # nosec B608
         fid = "content"
     ids = [quote_identifier(c) for c in id_columns(fid, keys)]
     cols = ids + [f"{f.expression} AS {quote_identifier(f.name)}" for f in plan.fields]
@@ -221,12 +221,12 @@ def base_sql(  # noqa: PLR0917 - the URI pieces that define the query
             cols.append(f"{flag} AS {quote_identifier(UNREADABLE)}")
     if hashed:
         cols.append(quote_identifier(HASH))
-    return f"SELECT {', '.join(cols)} FROM ({numbered}) AS __geoduck_q"
+    return f"SELECT {', '.join(cols)} FROM ({numbered}) AS __geoduck_q"  # nosec B608
 
 
 def filtered_sql(base: str, subset: str) -> str:
     """The base query with the layer filter: a DuckDB condition on the layer fields."""
-    return f"SELECT * FROM ({base}) AS __geoduck_f WHERE ({subset}\n)"
+    return f"SELECT * FROM ({base}) AS __geoduck_f WHERE ({subset}\n)"  # nosec B608
 
 
 def sql_literal(value: Any, duck_type: str) -> str:
@@ -378,7 +378,7 @@ class _Iterator(QgsAbstractFeatureIterator):  # type: ignore[misc]
                 where.append(f"{self._key_columns_sql()} > {self._key_tuple_sql(self.after_key)}")
             clause = (" WHERE " + " AND ".join(where)) if where else ""
             order = ", ".join(quote_identifier(c) for c in self.ids)
-            base = f"SELECT {self.select} FROM ({self.p.base}) AS __geoduck_c{clause}"
+            base = f"SELECT {self.select} FROM ({self.p.base}) AS __geoduck_c{clause}"  # nosec B608
             return f"{base} ORDER BY {order} LIMIT {size}"
         if self.after is not None:
             where.append(f"{quote_identifier(FID)} >= {self.after}")
@@ -389,7 +389,7 @@ class _Iterator(QgsAbstractFeatureIterator):  # type: ignore[misc]
             else f"{quote_identifier(FID)}, {quote_identifier(ORD)}"
         )
         return (
-            f"SELECT {self.select} FROM ({self.p.base}) AS __geoduck_c{clause} "
+            f"SELECT {self.select} FROM ({self.p.base}) AS __geoduck_c{clause} "  # nosec B608
             f"ORDER BY {order} LIMIT {size + self.ties}"
         )
 
@@ -719,7 +719,7 @@ class GeoDuckProvider(QgsVectorDataProvider):  # type: ignore[misc]
             return []
         ids = id_columns(self.fid_mode, self.keys)
         cols = ", ".join(quote_identifier(c) for c in ids)
-        sql = f"SELECT {cols} FROM ({self.base}) AS __geoduck_u WHERE {quote_identifier(UNREADABLE)}"
+        sql = f"SELECT {cols} FROM ({self.base}) AS __geoduck_u WHERE {quote_identifier(UNREADABLE)}"  # nosec B608
         out: list[int] = []
         reading = engine.read_table(sql, priority=False, database=self.use_database)
         for batch in reading.future.result(timeout):
@@ -920,9 +920,8 @@ class GeoDuckProvider(QgsVectorDataProvider):  # type: ignore[misc]
         count = -1
         engine = self.engine()
         if engine is not None:
-            handle = engine.query(
-                f"SELECT count(*) FROM ({base}) AS __geoduck_n", max_rows=1, database=self.use_database
-            )
+            sql = f"SELECT count(*) FROM ({base}) AS __geoduck_n"  # nosec B608
+            handle = engine.query(sql, max_rows=1, database=self.use_database)
             try:
                 count = int(handle.future.result(MAIN_WAIT).rows[0][0])
             except FutureTimeout:

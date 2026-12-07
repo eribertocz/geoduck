@@ -2,23 +2,24 @@
 name=GeoDuck
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
-supportsQt6=True
 description=DuckDB in QGIS: spatial SQL and layers in both directions.
 description[es]=DuckDB en QGIS: SQL espacial y capas en los dos sentidos.
 about=GeoDuck brings DuckDB to QGIS: SQL queries and layers that go back and forth between QGIS and DuckDB.
 
-    STATUS: Alpha (0.13.0a1, Public Alpha). It may have bugs and change without notice; try it with copies of your data.
+    STATUS: Alpha (0.13.0a2, Public Alpha). It may have bugs and change without notice; try it with copies of your data.
 
     EXTERNAL DEPENDENCIES (not included in the plugin): the Python packages "duckdb" (>= 1.5.4) and "pyarrow", installed in the QGIS Python. Use "Environment diagnostics" in GeoDuck to check them; it shows the exact command to install duckdb. The DuckDB "spatial" extension is optional.
 about[es]=GeoDuck lleva DuckDB a QGIS: consultas SQL y capas que van y vuelven entre QGIS y DuckDB.
 
-    ESTADO: Alpha (0.13.0a1, Alfa pública). Puede tener errores y cambiar sin aviso; pruébelo con copias de sus datos.
+    ESTADO: Alpha (0.13.0a2, Alfa pública). Puede tener errores y cambiar sin aviso; pruébelo con copias de sus datos.
 
     DEPENDENCIAS EXTERNAS (no incluidas en el complemento): los paquetes de Python «duckdb» (>= 1.5.4) y «pyarrow», instalados en el Python de QGIS. Use «Diagnóstico del entorno» en GeoDuck para comprobarlos; muestra el comando exacto para instalar duckdb. La extensión DuckDB «spatial» es opcional.
-version=0.13.0a1
+version=0.13.0a2
 author=eribertocz
 email=eribertocz@gmail.com
-changelog=0.13.0a1 (Public Alpha)
+changelog=0.13.0a2 (Public Alpha)
+    - Passes the plugins.qgis.org security scan (no assert; reviewed SQL builders).
+    0.13.0a1 (Public Alpha)
     - First public release: open source repository, user guide online.
     - Column filters are SQL as they are (IS NULL, IS NOT NULL, AND, NOT), never translated.
     - Diagnostics and repaired copies follow the QGIS language.
