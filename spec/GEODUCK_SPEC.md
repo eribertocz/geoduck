@@ -1639,7 +1639,7 @@ It opens with a **double click** on a table or view (sidebar, ★ or Ctrl+K). Re
     error stays in red with its reason and the table **keeps the last valid filter**):
     - **A row of boxes under the headers**, **always visible** together with the `WHERE` bar (2026-11-29: without
       the funnel that showed or hid them, which was confused with «Clear filters»). It accepts text (contains),
-      comparisons (`>50`, `10..50`, `=Sur`), `empty` / `not empty` (also in Spanish), regular expressions (`/…/`,
+      comparisons (`>50`, `10..50`, `=South`), `IS NULL` / `IS NOT NULL` (SQL as it is, never translated), regular expressions (`/…/`,
       `/…/i`, with `regexp_matches`) and SQL starting with an operator (`> 50 AND < 100`, `IN (1, 5)`, `LIKE 'a%'`,
       `BETWEEN`, `IS NULL`, `NOT IN`): each part joined with AND or OR starts with its operator and gets the column in
       front.

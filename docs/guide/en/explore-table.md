@@ -17,7 +17,7 @@ billion. GeoDuck only asks for the rows you see; while they arrive, you see grey
 - **Filter by column:** type in the box under each header. It accepts:
     - text (contains): `south`
     - comparisons: `>50`, `10..50`, `=South`
-    - empty values: `empty`, `not empty`
+    - empty values: `IS NULL`, `IS NOT NULL` (filters are SQL as they are)
     - regular expressions: `/^A\d+/i`
     - SQL starting with an operator: `> 50 AND < 100`, `IN (1, 5)`, `LIKE 'a%'`
 - **Right-click on cells › Filter ▸:** equal to, not equal to, contains, does not contain, greater, less,

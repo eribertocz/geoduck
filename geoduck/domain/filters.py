@@ -5,13 +5,12 @@ runs page by page.
 No Qt or DuckDB. Three forms, combined with AND:
 
 - **the box of each column** (filter row under the headers), one per column, with a chip:
-  - text: contains (`norte`);
-  - comparisons: `>50`, `=Sur`, `10..50` (between, inclusive);
-  - empty values: `empty` / `not empty` (also in Spanish);
+  - text: contains (`north`);
+  - comparisons: `>50`, `=South`, `10..50` (between, inclusive);
   - regular expressions: `/…/` or `/…/i` (`regexp_matches`);
   - SQL starting with an operator: `> 50 AND < 100`, `IN (1, 5)`, `LIKE 'a%'`, `BETWEEN 1 AND 9`,
-    `IS NULL`, `NOT IN (…)`. Each part joined with AND or OR starts with its operator and gets the column
-    in front.
+    `IS NULL`, `IS NOT NULL`, `NOT IN (…)`. Each part joined with AND or OR starts with its operator and
+    gets the column in front. Filters are SQL as they are, never translated.
 - **right-click on cells** (`cell_filters`): filter or exclude those values, greater or less, empty ones;
   what concerns a single column is written in its box; excluding values of several columns at once is a
   separate condition (`NOT (…)`), which the grid writes in the `WHERE` bar.
@@ -31,10 +30,6 @@ from dataclasses import dataclass
 from geoduck.domain.catalog import ColumnInfo
 from geoduck.domain.i18n import tr
 from geoduck.domain.sql_text import quote_identifier, quote_string_literal
-
-#: Words for «empty» and «not empty» (in both languages: the box accepts both).
-EMPTY_WORDS = ("vacío", "vacio", "empty")
-NOT_EMPTY_WORDS = ("no vacío", "no vacio", "not empty", "non empty")
 
 _NUMBER = re.compile(r"^[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?$")
 _REGEX = re.compile(r"^/(.*)/(i?)$", re.DOTALL)
@@ -170,21 +165,13 @@ def _operator_part(column: str, part: str) -> tuple[str, str]:
     return f"{quote_identifier(column)} {op} {rest}".rstrip(), f"{column} {op} {rest}".rstrip()
 
 
-def box_condition(column: ColumnInfo, text: str) -> Condition | None:  # noqa: PLR0911 - one per form
+def box_condition(column: ColumnInfo, text: str) -> Condition | None:
     """The filter box of `column` (filter row under the headers). `None` if it is empty."""
     raw = text.strip()
     if not raw:
         return None
     name = column.name
     col = quote_identifier(name)
-    textual = _is_text(column.data_type)
-    lowered = raw.lower()
-    if lowered in EMPTY_WORDS or lowered == tr("empty").lower():
-        sql = f"({col} IS NULL OR CAST({col} AS VARCHAR) = '')" if textual else f"{col} IS NULL"
-        return Condition(sql, tr("{}: empty").format(name), name)
-    if lowered in NOT_EMPTY_WORDS or lowered == tr("not empty").lower():
-        sql = f"({col} IS NOT NULL AND CAST({col} AS VARCHAR) <> '')" if textual else f"{col} IS NOT NULL"
-        return Condition(sql, tr("{}: not empty").format(name), name)
     regex = _REGEX.match(raw)
     if regex:
         pattern, flags = regex.group(1), regex.group(2)
@@ -278,8 +265,9 @@ def cell_filters(
     if not by_column:
         return {}, None
     if action in (ONLY_EMPTY, NO_EMPTY):
-        word = tr("empty") if action == ONLY_EMPTY else tr("not empty")
-        return dict.fromkeys(by_column, word), None
+        return {
+            name: _empty_text(column, action == ONLY_EMPTY) for name, (column, _values) in by_column.items()
+        }, None
     if action in _EDGES or action in (CONTAINS, NOT_CONTAINS):
         if len(by_column) != 1:
             raise FilterError(tr("Choose cells of one column"))
@@ -300,7 +288,7 @@ def cell_filters(
             parts.append(condition.sql)
             labels.append(condition.label)
         sql = "NOT coalesce(" + " AND ".join(parts) + ", false)"
-        return {}, Condition(sql, tr("not ({})").format(tr(" and ").join(labels)))
+        return {}, Condition(sql, "NOT (" + " AND ".join(labels) + ")")
     raise ValueError(f"unknown action: {action!r}")
 
 
@@ -323,10 +311,17 @@ def _contains_text(values: list[object], action: str) -> str:
     return "IS NULL OR " + " AND ".join("NOT " + like for like in likes)
 
 
+def _empty_text(column: ColumnInfo, empty: bool) -> str:
+    """SQL as it is: a text column also counts «''» as empty."""
+    if _is_text(column.data_type):
+        return "IS NULL OR = ''" if empty else "IS NOT NULL AND <> ''"
+    return "IS NULL" if empty else "IS NOT NULL"
+
+
 def _in_text(values: list[object]) -> str:
     present = [v for v in values if v is not None]
     if not present:
-        return tr("empty")
+        return "IS NULL"
     text = (
         "= " + _value_text(present[0])
         if len(present) == 1
@@ -338,7 +333,7 @@ def _in_text(values: list[object]) -> str:
 def _not_in_text(values: list[object]) -> str:
     present = [v for v in values if v is not None]
     if not present:
-        return tr("not empty")
+        return "IS NOT NULL"
     if len(present) == 1:
         text = "IS DISTINCT FROM " + _value_text(present[0])
     else:
@@ -347,7 +342,7 @@ def _not_in_text(values: list[object]) -> str:
 
 
 def preview(cells: Sequence[tuple[ColumnInfo, object]], action: str) -> str:
-    """The exact condition the menu shows before applying it («zona = 'Sur' and tipo = 'Comercial'»)."""
+    """The exact condition the menu shows before applying it («zone = 'South' AND kind = 'Commercial'»)."""
     try:
         boxes, extra = cell_filters(cells, action)
     except FilterError as exc:
@@ -363,7 +358,7 @@ def preview(cells: Sequence[tuple[ColumnInfo, object]], action: str) -> str:
         condition = box_condition(columns[name], text)
         if condition is not None:
             labels.append(condition.label)
-    return tr(" and ").join(labels)
+    return " AND ".join(labels)
 
 
 _TEXT_TYPE = re.compile(r"^(VARCHAR|TEXT|STRING|CHAR|BPCHAR|UUID|ENUM)", re.IGNORECASE)

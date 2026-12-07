@@ -54,8 +54,8 @@ DuckDB 1.5.x and 2.x (Linux). Windows certification results are recorded in
 
 ## User guide
 
-The guide, in English and Spanish, ships inside the plugin: press **F1** or **?** in GeoDuck. It works offline.
-Sources: [`docs/guide/`](docs/guide/).
+The guide ships inside the plugin: press **F1** or **?** in GeoDuck. It works offline. It is also online at
+[eribertocz.github.io/geoduck](https://eribertocz.github.io/geoduck/). Sources: [`docs/guide/`](docs/guide/).
 
 ## Contributing
 
@@ -68,7 +68,7 @@ Bug reports and ideas are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.
 | `geoduck/` | The QGIS plugin package (what goes into the ZIP) |
 | `tests/` | `unit/`, `engine/` (real DuckDB), `qgis/` (real PyQGIS), `architecture/` |
 | `spec/` | The approved, **normative** specification |
-| `docs/` | User guide, certification procedures, evidence, performance |
+| `docs/` | User guide, licensing, performance |
 | `compat/` | Versioned compatibility matrix |
 | `tools/` | ZIP build, environment checker, plugins.qgis.org checks, benchmarks |
 

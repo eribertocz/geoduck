@@ -57,4 +57,4 @@ def test_a_plain_sql_file_is_one_cell_and_spanish_markers_and_windows_lines_are_
 
 
 def test_an_empty_file_is_one_empty_cell():
-    assert cells(loads("", "vacío")) == [("", None)]
+    assert cells(loads("", "empty")) == [("", None)]

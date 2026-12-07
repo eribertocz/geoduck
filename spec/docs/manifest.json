@@ -6,8 +6,8 @@
   "documents": [
     {
       "path": "GEODUCK_SPEC.md",
-      "bytes": 239776,
-      "sha256": "2827074126e817c346b3dd8606d0686c75d868b960a21c3059db26463675dc4e"
+      "bytes": 239797,
+      "sha256": "3ee9a2dcb40a3e5c201df2d29a611ea837cfa7869b05012932bcab480cab6e38"
     },
     {
       "path": "README.md",
@@ -196,8 +196,8 @@
     },
     {
       "path": "specs/workspace-pro-spec.md",
-      "bytes": 51012,
-      "sha256": "b1bed69838ece7b9a09cf86e602069947350c42d8954372538fb5f16a9dfb50f"
+      "bytes": 51033,
+      "sha256": "0473b4dffdb931c99fae372841b4ab2db9e6cd2f4daedd76a3d1db894c483538"
     }
   ]
 }

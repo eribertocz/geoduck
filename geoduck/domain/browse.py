@@ -36,8 +36,8 @@ OPERATORS: tuple[tuple[str, str], ...] = (
     (LE, "≤"),
     (CONTAINS, N_("contains")),
     (STARTS, N_("starts with")),
-    (IS_NULL, N_("is null")),
-    (NOT_NULL, N_("is not null")),
+    (IS_NULL, "IS NULL"),
+    (NOT_NULL, "IS NOT NULL"),
 )
 #: Operators without a value.
 UNARY = frozenset({IS_NULL, NOT_NULL})

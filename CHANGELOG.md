@@ -3,7 +3,19 @@
 All notable changes to GeoDuck. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`. No version is stable yet.
 
-## [0.12.0a1] — 2026-11-30 · Reliability & distribution
+## [Unreleased]
+
+### Changed
+- Column filters are SQL as they are and are never translated: empty values are `IS NULL` / `IS NOT NULL`
+  (text columns also `= ''`), conditions are joined with `AND` and excluded with `NOT (…)`. The words
+  `empty` / `vacío` are no longer accepted.
+- The user guide is in English only, also online on GitHub Pages.
+
+### Fixed
+- Diagnostics showed «Executable», «Platform», «Result» and «unknown» untranslated, and a repaired copy was
+  always named «(reparada)»; they now follow the QGIS language.
+
+ — 2026-11-30 · Reliability & distribution
 
 ### Added
 - If DuckDB crashes, GeoDuck explains what happened and **Restart GeoDuck** opens your databases again (same
