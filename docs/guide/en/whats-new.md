@@ -1,5 +1,11 @@
 # What's new
 
+## 1.0.0rc1
+
+- **Release candidate for 1.0.0**: no new features. If something does not work,
+  [report it](report-a-problem.md).
+- [How to install DuckDB](faq.md#install-duckdb), step by step.
+
 ## 0.13.0a2
 
 - Fixes for the plugins.qgis.org review; no changes in what you see.

@@ -61,3 +61,13 @@ def test_about_names_duckdb_only_as_the_engine(qgis_app):
     dialog = AboutDialog(None, None)
     assert dialog.trademark.text() == tr("DuckDB is a trademark of the DuckDB Foundation.")
     dialog.deleteLater()
+
+
+@pytest.mark.parametrize(("version", "warned"), [("1.0.0rc1", True), ("0.13.0a2", True), ("1.0.0", False)])
+def test_only_a_pre_release_carries_the_test_version_note(qgis_app, monkeypatch, version, warned):
+    from geoduck.ui import about_dialog
+
+    monkeypatch.setattr(about_dialog, "__version__", version)
+    dialog = AboutDialog(None, None)
+    assert dialog.note.isVisibleTo(dialog) is warned
+    dialog.deleteLater()

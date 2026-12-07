@@ -5,6 +5,23 @@
 DuckDB 1.5.4 or later (1.5.6 or 2.x recommended), installed in the QGIS Python. **? › Environment diagnostics**
 checks it and tells you how to install it.
 
+## How do I install DuckDB? {#install-duckdb}
+
+GeoDuck never installs anything by itself. To install DuckDB once:
+
+1. In QGIS, open **Plugins › Python Console**.
+2. Paste this line and press Enter:
+
+    ```
+    !pip install --user --no-deps duckdb==2.0.0
+    ```
+
+3. Restart QGIS.
+
+It installs only `duckdb`, for your user, and leaves the NumPy and PyArrow that come with QGIS untouched. On
+Windows this works with the OSGeo4W and standalone installers. If it fails, **? › Environment diagnostics** shows
+the reason; copy it and [report a problem](report-a-problem.md).
+
 ## Does my data leave my computer?
 
 No. Everything runs inside QGIS. Only the spatial extension is downloaded the first time, from the official

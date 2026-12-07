@@ -1,7 +1,14 @@
 # Changelog
 
 All notable changes to GeoDuck. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
-versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`. No version is stable yet.
+versions follow PEP 440 (`1.0.0rc1`, `1.0.0`), Git tags `v1.0.0rc1`. From 1.0.0 on, versions follow Semantic
+Versioning: `1.0.x` for fixes, `1.x.0` for new features.
+
+## [1.0.0rc1] — 2026-12-07 · Release candidate
+
+### Added
+- Issue templates for bug reports and feature requests, and `SECURITY.md` with private reporting.
+- The guide explains how to install DuckDB step by step (FAQ).
 
 ## [0.13.0a2] — 2026-12-07 · Public Alpha
 
@@ -131,5 +138,6 @@ versions follow PEP 440 with an Alpha suffix (`0.11.0a1`), Git tags `v0.11.0a1`.
 - `0.3.0a1` SQL execution · `0.2.0a1` connections · `0.1.0a1` foundation (dockable panel, diagnostics, in-memory
   DuckDB session).
 
+[1.0.0rc1]: https://github.com/eribertocz/geoduck/releases/tag/v1.0.0rc1
 [0.13.0a2]: https://github.com/eribertocz/geoduck/releases/tag/v0.13.0a2
 [0.13.0a1]: https://github.com/eribertocz/geoduck/releases/tag/v0.13.0a1

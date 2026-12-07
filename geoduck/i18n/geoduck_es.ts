@@ -46,68 +46,68 @@
             <translation>confirmar la transacción</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="746" />
+            <location filename="../../geoduck/app/coordinator.py" line="747" />
             <source>close the session</source>
             <translation>cerrar la sesión</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="961" />
+            <location filename="../../geoduck/app/coordinator.py" line="962" />
             <source>prepare the load</source>
             <translation>preparar la carga</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="983" />
+            <location filename="../../geoduck/app/coordinator.py" line="984" />
             <source>query the spatial extension</source>
             <translation>consultar la extensión spatial</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="990" />
-            <location filename="../../geoduck/app/coordinator.py" line="997" />
+            <location filename="../../geoduck/app/coordinator.py" line="991" />
+            <location filename="../../geoduck/app/coordinator.py" line="998" />
             <source>activate the spatial extension</source>
             <translation>activar la extensión spatial</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="1018" />
+            <location filename="../../geoduck/app/coordinator.py" line="1019" />
             <source>load into QGIS</source>
             <translation>cargar en QGIS</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="1062" />
+            <location filename="../../geoduck/app/coordinator.py" line="1063" />
             <source>export</source>
             <translation>exportar</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="1100" />
+            <location filename="../../geoduck/app/coordinator.py" line="1101" />
             <source>read the destination</source>
             <translation>leer el destino</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="1115" />
+            <location filename="../../geoduck/app/coordinator.py" line="1116" />
             <source>read the table</source>
             <translation>leer la tabla</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="1133" />
+            <location filename="../../geoduck/app/coordinator.py" line="1134" />
             <source>copy</source>
             <translation>copiar</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="1152" />
+            <location filename="../../geoduck/app/coordinator.py" line="1153" />
             <source>save the result</source>
             <translation>guardar el resultado</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="1188" />
+            <location filename="../../geoduck/app/coordinator.py" line="1189" />
             <source>read the files</source>
             <translation>leer los archivos</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="1199" />
+            <location filename="../../geoduck/app/coordinator.py" line="1200" />
             <source>send layers to GeoDuck</source>
             <translation>enviar capas a GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="1240" />
+            <location filename="../../geoduck/app/coordinator.py" line="1241" />
             <source>undo the send</source>
             <translation>deshacer el envío</translation>
         </message>
@@ -119,30 +119,30 @@
             <translation>No hay SQL que ejecutar</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="724" />
+            <location filename="../../geoduck/app/coordinator.py" line="725" />
             <source>roll back the transaction</source>
             <translation>revertir la transacción</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="766" />
+            <location filename="../../geoduck/app/coordinator.py" line="767" />
             <source>There is no pending closing decision</source>
             <translation>No hay ninguna decisión de cierre pendiente</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="770" />
+            <location filename="../../geoduck/app/coordinator.py" line="771" />
             <location filename="../../geoduck/ui/close_dialog.py" line="42" />
             <source>COMMIT is not valid right now</source>
             <translation>COMMIT no es válido en este momento</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="948" />
-            <location filename="../../geoduck/app/coordinator.py" line="1021" />
+            <location filename="../../geoduck/app/coordinator.py" line="949" />
+            <location filename="../../geoduck/app/coordinator.py" line="1022" />
             <source>Loading into QGIS is not available</source>
             <translation>La carga en QGIS no está disponible</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="1093" />
-            <location filename="../../geoduck/app/coordinator.py" line="1201" />
+            <location filename="../../geoduck/app/coordinator.py" line="1094" />
+            <location filename="../../geoduck/app/coordinator.py" line="1202" />
             <source>Sending layers to GeoDuck is not available</source>
             <translation>Enviar capas a GeoDuck no está disponible</translation>
         </message>
@@ -208,17 +208,17 @@
             <translation>No se puede cambiar la base activa en el estado {0}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="734" />
+            <location filename="../../geoduck/app/coordinator.py" line="735" />
             <source>Cannot {0} in state {1}</source>
             <translation>No se puede {0} en estado {1}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="847" />
+            <location filename="../../geoduck/app/coordinator.py" line="848" />
             <source>The catalog cannot be read in state {0}</source>
             <translation>No se puede leer el catálogo en estado {0}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/app/coordinator.py" line="866" />
+            <location filename="../../geoduck/app/coordinator.py" line="867" />
             <source>Columns cannot be read in state {0}</source>
             <translation>No se pueden leer columnas en estado {0}</translation>
         </message>
@@ -402,23 +402,23 @@
             <translation>Filas {} de …</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/catalog.py" line="262" />
+            <location filename="../../geoduck/domain/catalog.py" line="264" />
             <source>«Create new» only allows read-write</source>
             <translation>«Crear nueva» solo admite lectura y escritura</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/catalog.py" line="265" />
-            <location filename="../../geoduck/domain/catalog.py" line="256" />
+            <location filename="../../geoduck/domain/catalog.py" line="267" />
+            <location filename="../../geoduck/domain/catalog.py" line="258" />
             <source>Enter an alias for the database</source>
             <translation>Indique un alias para la base</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/catalog.py" line="258" />
+            <location filename="../../geoduck/domain/catalog.py" line="260" />
             <source>A database in memory is always read-write</source>
             <translation>Una base en memoria siempre es de lectura y escritura</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/catalog.py" line="260" />
+            <location filename="../../geoduck/domain/catalog.py" line="262" />
             <source>Enter the file path</source>
             <translation>Indique la ruta del archivo</translation>
         </message>
@@ -558,42 +558,42 @@
             <translation>Todos los compatibles</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/files.py" line="261" />
+            <location filename="../../geoduck/domain/files.py" line="262" />
             <source>and</source>
             <translation>y</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/files.py" line="369" />
+            <location filename="../../geoduck/domain/files.py" line="370" />
             <source>Read it with SQL in the editor, or open it in QGIS and then add the layer</source>
             <translation>Léelo con SQL en el editor, o ábrelo en QGIS y luego añade la capa</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/files.py" line="371" />
+            <location filename="../../geoduck/domain/files.py" line="372" />
             <source>Read them with SQL in the editor, or open them in QGIS and then add the layers</source>
             <translation>Léelos con SQL en el editor, o ábrelos en QGIS y luego añade las capas</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/files.py" line="377" />
+            <location filename="../../geoduck/domain/files.py" line="378" />
             <source>The other file goes on to «Files → GeoDuck»</source>
             <translation>El otro archivo sigue a «Archivos → GeoDuck»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/files.py" line="374" />
+            <location filename="../../geoduck/domain/files.py" line="375" />
             <source>GeoDuck cannot read: {0}</source>
             <translation>GeoDuck no puede leer: {0}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/files.py" line="364" />
+            <location filename="../../geoduck/domain/files.py" line="365" />
             <source>«{0}» is not in GeoDuck's list</source>
             <translation>«{0}» no está en la lista de GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/files.py" line="366" />
+            <location filename="../../geoduck/domain/files.py" line="367" />
             <source>{0} files are not in GeoDuck's list: {1}</source>
             <translation>{0} archivos no están en la lista de GeoDuck: {1}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/files.py" line="379" />
+            <location filename="../../geoduck/domain/files.py" line="380" />
             <source>The other {0} files go on to «Files → GeoDuck»</source>
             <translation>Los otros {0} archivos siguen a «Archivos → GeoDuck»</translation>
         </message>
@@ -613,12 +613,12 @@
             <translation>Cada parte unida con AND u OR debe empezar con un operador (=, &gt;, IN, LIKE…)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="298" />
+            <location filename="../../geoduck/domain/filters.py" line="299" />
             <source>An empty cell has no value to compare</source>
             <translation>Una celda vacía no tiene valor para comparar</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/filters.py" line="308" />
+            <location filename="../../geoduck/domain/filters.py" line="309" />
             <source>An empty cell has no text to look for</source>
             <translation>Una celda vacía no tiene texto que buscar</translation>
         </message>
@@ -670,27 +670,27 @@
             <translation>{0} filas</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="290" />
+            <location filename="../../geoduck/domain/importing.py" line="291" />
             <source>read by QGIS in the background</source>
             <translation>leído por QGIS en segundo plano</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="285" />
+            <location filename="../../geoduck/domain/importing.py" line="286" />
             <source>inside the database (Connected layer)</source>
             <translation>dentro de la base (capa Conectada)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="287" />
+            <location filename="../../geoduck/domain/importing.py" line="288" />
             <source>read directly by GeoDuck (GeoParquet)</source>
             <translation>leído directo por GeoDuck (GeoParquet)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="289" />
+            <location filename="../../geoduck/domain/importing.py" line="290" />
             <source>read directly by GeoDuck</source>
             <translation>leído directo por GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="256" />
+            <location filename="../../geoduck/domain/importing.py" line="257" />
             <source>type «{0}» sent as JSON text</source>
             <translation>tipo «{0}» enviado como texto JSON</translation>
         </message>
@@ -700,32 +700,32 @@
             <translation>{0} (temporal)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="255" />
+            <location filename="../../geoduck/domain/importing.py" line="256" />
             <source>list of «{0}» sent as text</source>
             <translation>lista de «{0}» enviada como texto</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="445" />
+            <location filename="../../geoduck/domain/importing.py" line="446" />
             <source>the table has no column «{0}»</source>
             <translation>la tabla no tiene la columna «{0}»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="447" />
+            <location filename="../../geoduck/domain/importing.py" line="448" />
             <source>column «{0}» is {1} in the table and {2} in the layer</source>
             <translation>la columna «{0}» es {1} en la tabla y {2} en la capa</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="453" />
+            <location filename="../../geoduck/domain/importing.py" line="454" />
             <source>the table has no geometry column «{0}»</source>
             <translation>la tabla no tiene la columna de geometría «{0}»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="456" />
+            <location filename="../../geoduck/domain/importing.py" line="457" />
             <source>the geometry «{0}» has another CRS in the table ({1})</source>
             <translation>la geometría «{0}» tiene otro SRC en la tabla ({1})</translation>
         </message>
         <message>
-            <location filename="../../geoduck/domain/importing.py" line="203" />
+            <location filename="../../geoduck/domain/importing.py" line="204" />
             <source>Field «{0}» renamed to «{1}»: the database does not tell upper and lower case apart</source>
             <translation>Campo «{0}» renombrado a «{1}»: la base no distingue mayúsculas de minúsculas</translation>
         </message>
@@ -872,7 +872,7 @@
         </message>
         <message>
             <location filename="../../geoduck/domain/sql_errors.py" line="144" />
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1323" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1324" />
             <source>Line {0}</source>
             <translation>Línea {0}</translation>
         </message>
@@ -929,7 +929,7 @@
         <message>
             <location filename="../../geoduck/domain/sql_errors.py" line="143" />
             <location filename="../../geoduck/domain/sql_errors.py" line="247" />
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1321" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1322" />
             <source>Line {0} · near «{1}»</source>
             <translation>Línea {0} · cerca de «{1}»</translation>
         </message>
@@ -1257,58 +1257,58 @@
             <translation>{0} se escribe con la extensión «spatial», que no está cargada</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/files.py" line="138" />
+            <location filename="../../geoduck/engine/files.py" line="140" />
             <source>No layers could be read in this file</source>
             <translation>No se pudo leer ninguna capa de este archivo</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/files.py" line="239" />
+            <location filename="../../geoduck/engine/files.py" line="241" />
             <source>Cannot be read</source>
             <translation>No se puede leer</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/importing.py" line="117" />
+            <location filename="../../geoduck/engine/importing.py" line="118" />
             <source>The session has an open transaction: commit or roll it back before sending layers</source>
             <translation>La sesión tiene una transacción abierta: confírmela o reviértala antes de enviar capas</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/importing.py" line="239" />
+            <location filename="../../geoduck/engine/importing.py" line="241" />
             <source>The session has an open transaction: commit or roll it back before undoing the send</source>
             <translation>La sesión tiene una transacción abierta: confírmala o revértela antes de deshacer el envío</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/importing.py" line="193" />
+            <location filename="../../geoduck/engine/importing.py" line="195" />
             <location filename="../../geoduck/qgis_bridge/importer.py" line="542" />
             <source>Sending cancelled</source>
             <translation>Envío cancelado</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/importing.py" line="84" />
+            <location filename="../../geoduck/engine/importing.py" line="85" />
             <source>The layer filter gives {0} rows in GeoDuck and {1} in QGIS</source>
             <translation>El filtro de la capa da {0} filas en GeoDuck y {1} en QGIS</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/importing.py" line="125" />
+            <location filename="../../geoduck/engine/importing.py" line="126" />
             <source>The database «{0}» uses an older file format that cannot store the CRS of a geometry: send the layer without CRS or choose another database</source>
             <translation>La base «{0}» usa un formato de archivo antiguo que no guarda el SRC de una geometría: envíe la capa sin SRC o elija otra base</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/importing.py" line="162" />
+            <location filename="../../geoduck/engine/importing.py" line="164" />
             <source>No data arrived for: {0}</source>
             <translation>No llegaron datos de: {0}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/importing.py" line="207" />
+            <location filename="../../geoduck/engine/importing.py" line="209" />
             <source>{0}: the geometry has no CRS (the layer had none)</source>
             <translation>{0}: la geometría no tiene SRC (la capa no tenía)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/importing.py" line="243" />
+            <location filename="../../geoduck/engine/importing.py" line="245" />
             <source>Only a new table can be undone: {0}</source>
             <translation>Solo se puede deshacer una tabla nueva: {0}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/engine/importing.py" line="169" />
+            <location filename="../../geoduck/engine/importing.py" line="171" />
             <source>Row count mismatch in {0}: {1} expected, {2} found</source>
             <translation>Conteo distinto en {0}: se esperaban {1}, hay {2}</translation>
         </message>
@@ -1748,80 +1748,80 @@
             <translation>Reparación no completada: </translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="129" />
-            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="482" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="128" />
+            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="483" />
             <source>Mixed Z/M dimensions: geometries without them are shown with NaN</source>
             <translation>Dimensiones Z/M mixtas: las geometrías sin ellas se muestran con NaN</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="208" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="207" />
             <location filename="../../geoduck/ui/pro/sidebar.py" line="141" />
             <source>read only</source>
             <translation>solo lectura</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="94" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="93" />
             <source>read only (database in read-only mode)</source>
             <translation>solo lectura (base en modo lectura)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="124" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="123" />
             <source>No geometries: unknown geometry type</source>
             <translation>Sin geometrías: tipo de geometría desconocido</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="126" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="125" />
             <source>Mixed geometry types: per-type symbology not available</source>
             <translation>Tipos de geometría mixtos: simbología por tipo no disponible</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="174" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="173" />
             <location filename="../../geoduck/ui/pro/load.py" line="60" />
             <source>Temporary tables disappear when the session closes: they only load as a Copy.</source>
             <translation>Las tablas temporales desaparecen al cerrar la sesión: solo se cargan como Copia.</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="210" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="209" />
             <source>read only. To edit, open the table and use «Load into QGIS» → Connected, without filters</source>
             <translation>solo lectura. Para editar, abra la tabla y use «Cargar en QGIS» → Conectada, sin filtros</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="341" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="340" />
             <location filename="../../geoduck/qgis_bridge/memory.py" line="102" />
             <location filename="../../geoduck/qgis_bridge/memory.py" line="114" />
             <location filename="../../geoduck/qgis_bridge/multi.py" line="149" />
             <location filename="../../geoduck/qgis_bridge/snapshot.py" line="321" />
-            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="376" />
+            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="377" />
             <source>Loading cancelled</source>
             <translation>Carga cancelada</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="441" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="440" />
             <source>read-write</source>
             <translation>lectura y escritura</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="470" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="469" />
             <source>Mixed geometry types: {0} Connected layers, one per type</source>
             <translation>Tipos de geometría mixtos: {0} capas Conectadas, una por tipo</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="411" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="410" />
             <source>Extent not available</source>
             <translation>Extensión no disponible</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="459" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="458" />
             <source>Mixed geometry types</source>
             <translation>Tipos de geometría mixtos</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="473" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="472" />
             <source>{0} rows without geometry do not appear in the per-type layers</source>
             <translation>{0} filas sin geometría no aparecen en las capas por tipo</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/connected.py" line="418" />
+            <location filename="../../geoduck/qgis_bridge/connected.py" line="417" />
             <source>QGIS could not create the connected layer: {0}</source>
             <translation>QGIS no pudo crear la capa conectada: {0}</translation>
         </message>
@@ -1841,7 +1841,7 @@
             <translation>La sesión tiene una transacción abierta: confírmela o reviértala antes de guardar la capa</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/editing.py" line="506" />
+            <location filename="../../geoduck/qgis_bridge/editing.py" line="508" />
             <source>The session of this layer is not available</source>
             <translation>La sesión de esta capa no está disponible</translation>
         </message>
@@ -1851,12 +1851,12 @@
             <translation>«{0}» no tiene secuencia: indique el identificador de cada entidad nueva</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/editing.py" line="327" />
+            <location filename="../../geoduck/qgis_bridge/editing.py" line="329" />
             <source>Incomplete update: some feature no longer exists</source>
             <translation>Actualización incompleta: alguna entidad ya no existe</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/editing.py" line="342" />
+            <location filename="../../geoduck/qgis_bridge/editing.py" line="344" />
             <source>Incomplete deletion: some feature no longer exists</source>
             <translation>Borrado incompleto: alguna entidad ya no existe</translation>
         </message>
@@ -1871,7 +1871,7 @@
             <translation>«{0}» identifica la entidad: indique su valor en cada entidad nueva</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/editing.py" line="535" />
+            <location filename="../../geoduck/qgis_bridge/editing.py" line="537" />
             <source>Saving failed and was rolled back: </source>
             <translation>El guardado falló y se revirtió: </translation>
         </message>
@@ -1892,7 +1892,7 @@
             <translation>Conflicto: {0} entidad(es) cambiaron, se movieron o ya no existen en la base desde que QGIS las leyó (p. ej. {1}). Guarde de nuevo para sobrescribir, o descarte sus cambios.</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/editing.py" line="528" />
+            <location filename="../../geoduck/qgis_bridge/editing.py" line="530" />
             <source>The session is busy; save again when it finishes: </source>
             <translation>La sesión está ocupada; guarde de nuevo al terminar: </translation>
         </message>
@@ -1909,13 +1909,13 @@
         </message>
         <message>
             <location filename="../../geoduck/qgis_bridge/families.py" line="189" />
-            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="484" />
+            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="485" />
             <source>Mixed geometry types: {0} layers, one per type</source>
             <translation>Tipos de geometría mixtos: {0} capas, una por tipo</translation>
         </message>
         <message>
             <location filename="../../geoduck/qgis_bridge/families.py" line="124" />
-            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="455" />
+            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="456" />
             <source>Geometries of different types ({0}) and the option «Mixed types: one layer per type» is off: nothing was loaded</source>
             <translation>Geometrías de tipos distintos ({0}) y la opción «Tipos mixtos: una capa por tipo» está desactivada: no se cargó nada</translation>
         </message>
@@ -2022,24 +2022,24 @@
             <translation>La capa Conectada no se reproyecta: QGIS lo hace al vuelo (spatial-spec §4)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/memory.py" line="187" />
-            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="391" />
+            <location filename="../../geoduck/qgis_bridge/memory.py" line="190" />
+            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="392" />
             <source>Reading ended without a plan</source>
             <translation>La lectura terminó sin plan</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/memory.py" line="211" />
+            <location filename="../../geoduck/qgis_bridge/memory.py" line="214" />
             <source>No geometries: loaded as a table</source>
             <translation>Sin geometrías: se carga como tabla</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/memory.py" line="197" />
+            <location filename="../../geoduck/qgis_bridge/memory.py" line="200" />
             <source>Different counts: read {0}, converted {1}, in the layers {2}</source>
             <translation>Conteos distintos: leídas {0}, convertidas {1}, en las capas {2}</translation>
         </message>
         <message>
             <location filename="../../geoduck/qgis_bridge/memory.py" line="116" />
-            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="378" />
+            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="379" />
             <source>Reading failed: {0}</source>
             <translation>La lectura falló: {0}</translation>
         </message>
@@ -2106,7 +2106,7 @@
             <translation>consulta</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/provider.py" line="931" />
+            <location filename="../../geoduck/qgis_bridge/provider.py" line="930" />
             <source>The session is busy: apply the filter when the running operation finishes</source>
             <translation>La sesión está ocupada: aplique el filtro cuando termine la operación en curso</translation>
         </message>
@@ -2123,7 +2123,7 @@
             <translation>en memoria</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/provider.py" line="936" />
+            <location filename="../../geoduck/qgis_bridge/provider.py" line="935" />
             <source>Invalid filter: {0}</source>
             <translation>Filtro no válido: {0}</translation>
         </message>
@@ -2193,12 +2193,12 @@
             <translation>GDAL no pudo confirmar el GeoPackage</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="426" />
+            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="427" />
             <source>QGIS could not open the created GeoPackage</source>
             <translation>QGIS no pudo abrir el GeoPackage creado</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="354" />
+            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="355" />
             <source>It would take about {0} and QGIS has {1} free.</source>
             <translation>Ocuparía unos {0} y QGIS tiene {1} libres.</translation>
         </message>
@@ -2208,7 +2208,7 @@
             <translation>CRS no reconocido: {0}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="465" />
+            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="466" />
             <source>Different counts: read {0}, written {1}, in the layers {2}</source>
             <translation>Conteos distintos: leídas {0}, escritas {1}, en las capas {2}</translation>
         </message>
@@ -2218,7 +2218,7 @@
             <translation>GDAL rechazó el campo «{0}»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="419" />
+            <location filename="../../geoduck/qgis_bridge/snapshot.py" line="420" />
             <source>{0} — no geometry</source>
             <translation>{0} — sin geometría</translation>
         </message>
@@ -2276,19 +2276,19 @@
             <translation>DuckDB es una marca de la DuckDB Foundation.</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/about_dialog.py" line="122" />
-            <source>Alpha version: it may change without notice. Certified compatibility on Windows is pending; see «Environment diagnostics» for your installation.</source>
-            <translation>Versión Alpha: puede cambiar sin aviso. La compatibilidad certificada en Windows está pendiente; consulte «Diagnóstico del entorno» para su instalación.</translation>
-        </message>
-        <message>
-            <location filename="../../geoduck/ui/about_dialog.py" line="130" />
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1186" />
+            <location filename="../../geoduck/ui/about_dialog.py" line="123" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1190" />
             <location filename="../../geoduck/ui/pro/export_progress.py" line="138" />
             <location filename="../../geoduck/ui/pro/load_window.py" line="408" />
             <location filename="../../geoduck/ui/pro/widgets.py" line="526" />
             <location filename="../../geoduck/ui/pro/workspace.py" line="472" />
             <source>Close</source>
             <translation>Cerrar</translation>
+        </message>
+        <message>
+            <location filename="../../geoduck/ui/about_dialog.py" line="151" />
+            <source>Test version ({0}): it may change without notice. Please report any problem; see «Environment diagnostics» for your installation.</source>
+            <translation>Versión de prueba ({0}): puede cambiar sin aviso. Por favor, reporte cualquier problema; consulte «Diagnóstico del entorno» para su instalación.</translation>
         </message>
         <message>
             <location filename="../../geoduck/ui/about_dialog.py" line="109" />
@@ -2355,7 +2355,7 @@
         <message>
             <location filename="../../geoduck/ui/attach_dialog.py" line="141" />
             <location filename="../../geoduck/ui/pro/add_layers.py" line="581" />
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="942" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="944" />
             <location filename="../../geoduck/ui/pro/confirm_sql.py" line="96" />
             <location filename="../../geoduck/ui/pro/drop_dialog.py" line="81" />
             <location filename="../../geoduck/ui/pro/export_progress.py" line="91" />
@@ -2416,8 +2416,8 @@
         </message>
         <message>
             <location filename="../../geoduck/ui/attach_dialog.py" line="138" />
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1183" />
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="868" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1187" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="869" />
             <location filename="../../geoduck/ui/pro/sidebar.py" line="1361" />
             <source>Open</source>
             <translation>Abrir</translation>
@@ -2484,7 +2484,7 @@
         </message>
         <message>
             <location filename="../../geoduck/ui/diagnostics_dialog.py" line="41" />
-            <location filename="../../geoduck/ui/pro/grid.py" line="2099" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2100" />
             <location filename="../../geoduck/ui/pro/table_page.py" line="98" />
             <source>Copy</source>
             <translation>Copiar</translation>
@@ -2604,57 +2604,57 @@
             <translation>Enviar</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="945" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="947" />
             <source>Continue in the background</source>
             <translation>Seguir en segundo plano</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="972" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="977" />
             <source>QGIS is skipped: GeoDuck read the file</source>
             <translation>QGIS se salta: GeoDuck leyó el archivo</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="977" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="982" />
             <source>GeoDuck does not understand its filter, so QGIS applies it</source>
             <translation>GeoDuck no entiende este filtro, así que lo aplica QGIS</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1032" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1036" />
             <source>Copy to GeoDuck</source>
             <translation>Copia a GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1034" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1038" />
             <location filename="../../geoduck/ui/pro/transfer.py" line="317" />
             <location filename="../../geoduck/ui/send_dialog.py" line="196" />
             <source>Destination</source>
             <translation>Destino</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1095" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1099" />
             <location filename="../../geoduck/ui/pro/load_window.py" line="349" />
             <source>Copying…</source>
             <translation>Copiando…</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1111" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1115" />
             <location filename="../../geoduck/ui/pro/load_window.py" line="358" />
             <source>Waiting</source>
             <translation>En espera</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1138" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1142" />
             <source>Files → GeoDuck</source>
             <translation>Archivos → GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1138" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1142" />
             <source>QGIS layers → GeoDuck</source>
             <translation>Capas de QGIS → GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1179" />
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="870" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1183" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="871" />
             <source>Undo</source>
             <translation>Deshacer</translation>
         </message>
@@ -2687,52 +2687,52 @@
             <translation>1 capa elegida</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="747" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="748" />
             <source>«spatial» is loaded: GeoDuck copies the layers that come from a file directly.</source>
             <translation>«spatial» está cargada: GeoDuck copia directo las capas que vienen de un archivo.</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="970" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="975" />
             <source>Copied inside the database (Connected layer)</source>
             <translation>Copiada dentro de la base (capa Conectada)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="979" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="984" />
             <source>GeoDuck reads the file differently from QGIS</source>
             <translation>GeoDuck lee el archivo distinto que QGIS</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1009" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1013" />
             <location filename="../../geoduck/ui/pro/add_layers.py" line="188" />
             <source>with filter</source>
             <translation>con filtro</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1027" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1031" />
             <source>Direct read with GeoDuck</source>
             <translation>Lectura directa con GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1031" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1035" />
             <source>Read with QGIS</source>
             <translation>Lectura con QGIS</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1039" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1043" />
             <source>Copying to GeoDuck</source>
             <translation>Copiando a GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1108" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1112" />
             <location filename="../../geoduck/ui/pro/export_progress.py" line="173" />
             <location filename="../../geoduck/ui/pro/history.py" line="57" />
             <location filename="../../geoduck/ui/pro/load_window.py" line="357" />
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1208" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1209" />
             <source>Cancelled</source>
             <translation>Cancelada</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1110" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1114" />
             <location filename="../../geoduck/ui/pro/export_progress.py" line="173" />
             <location filename="../../geoduck/ui/pro/history.py" line="56" />
             <location filename="../../geoduck/ui/pro/history.py" line="120" />
@@ -2741,7 +2741,7 @@
             <translation>Error</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1155" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1159" />
             <source>Done: 1 layer in GeoDuck</source>
             <translation>Listo: 1 capa en GeoDuck</translation>
         </message>
@@ -2771,53 +2771,53 @@
             <translation>1 capa</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="689" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="690" />
             <source>GeoDuck is busy</source>
             <translation>GeoDuck está ocupado</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="881" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="882" />
             <source>1 table added to GeoDuck from files</source>
             <translation>1 tabla añadida a GeoDuck desde archivos</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="886" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="887" />
             <source>1 QGIS layer added to GeoDuck</source>
             <translation>1 capa de QGIS añadida a GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="889" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="890" />
             <source>Catalog: {0} · Schema: {1}</source>
             <translation>Catálogo: {0} · Esquema: {1}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="906" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="907" />
             <source>Adding {0} of {1} to GeoDuck</source>
             <translation>Añadiendo {0} de {1} a GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="974" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="979" />
             <source>with the same filter</source>
             <translation>con el mismo filtro</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="981" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="986" />
             <source>it is reprojected</source>
             <translation>se reproyecta</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1016" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1020" />
             <location filename="../../geoduck/ui/pro/load_window.py" line="308" />
             <source>Source</source>
             <translation>Origen</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1042" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1046" />
             <source>GeoDuck copies it with SQL</source>
             <translation>GeoDuck la copia con SQL</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1105" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1109" />
             <source>temporary layer</source>
             <translation>capa temporal</translation>
         </message>
@@ -2845,54 +2845,54 @@
             <translation>{0} capas elegidas</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="893" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="894" />
             <source>{0} cancelled ({1})</source>
             <translation>{0} canceladas ({1})</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="895" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="896" />
             <source>{0} with error ({1})</source>
             <translation>{0} con error ({1})</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="927" />
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="825" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="928" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="826" />
             <source>It could not be undone:</source>
             <translation>No se pudo deshacer:</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="983" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="988" />
             <source>only the selection</source>
             <translation>solo la selección</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1007" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1011" />
             <source>layer «{0}»</source>
             <translation>capa «{0}»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1129" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1133" />
             <location filename="../../geoduck/ui/pro/timeline.py" line="247" />
             <source>Remove this layer</source>
             <translation>Quitar esta capa</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1129" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1133" />
             <source>Stop this layer</source>
             <translation>Detener esta capa</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1157" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1161" />
             <source>Done: {0} layers in GeoDuck</source>
             <translation>Listo: {0} capas en GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1160" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1164" />
             <source>{0} of {1} layers in GeoDuck</source>
             <translation>{0} de {1} capas en GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1162" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1166" />
             <source>{0} directly by GeoDuck</source>
             <translation>{0} por GeoDuck directo</translation>
         </message>
@@ -2912,35 +2912,35 @@
             <translation>{0} capas</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="883" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="884" />
             <source>{0} tables added to GeoDuck from files</source>
             <translation>{0} tablas añadidas a GeoDuck desde archivos</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="888" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="889" />
             <source>{0} QGIS layers added to GeoDuck</source>
             <translation>{0} capas de QGIS añadidas a GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="985" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="990" />
             <source>«spatial» is not loaded</source>
             <translation>«spatial» no está cargada</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1028" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1032" />
             <source>same rows as in QGIS</source>
             <translation>mismas filas que en QGIS</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1097" />
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1146" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1101" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1150" />
             <location filename="../../geoduck/ui/pro/editor_tools.py" line="1047" />
             <location filename="../../geoduck/ui/pro/load_window.py" line="379" />
             <source>{0} of {1}</source>
             <translation>{0} de {1}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1164" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1168" />
             <source>{0} through QGIS</source>
             <translation>{0} por QGIS</translation>
         </message>
@@ -2950,44 +2950,44 @@
             <translation>Usar «{0}»</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="987" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="992" />
             <source>temporary layer, without a file</source>
             <translation>capa temporal, sin archivo</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1048" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1052" />
             <location filename="../../geoduck/ui/pro/grid.py" line="1905" />
             <source>{0} of {1} rows</source>
             <translation>{0} de {1} filas</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1078" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1082" />
             <location filename="../../geoduck/ui/pro/load_window.py" line="336" />
             <source>Unknown error</source>
             <translation>Error desconocido</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="820" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="821" />
             <source>Undone: {0}</source>
             <translation>Deshecho: {0}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="993" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="998" />
             <source>QGIS reads this kind of layer</source>
             <translation>QGIS lee este tipo de capa</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="1051" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="1055" />
             <source>{0} left</source>
             <translation>{0} restante</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="989" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="994" />
             <source>it comes from a database ({0})</source>
             <translation>viene de una base de datos ({0})</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/add_layers.py" line="991" />
+            <location filename="../../geoduck/ui/pro/add_layers.py" line="996" />
             <source>it comes from a web service ({0})</source>
             <translation>viene de un servicio web ({0})</translation>
         </message>
@@ -3244,7 +3244,7 @@ de {2}</translation>
         </message>
         <message>
             <location filename="../../geoduck/ui/pro/error_card.py" line="82" />
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1336" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1337" />
             <source>Go</source>
             <translation>Ir</translation>
         </message>
@@ -3278,7 +3278,7 @@ de {2}</translation>
         <message>
             <location filename="../../geoduck/ui/pro/export_progress.py" line="79" />
             <location filename="../../geoduck/ui/pro/load.py" line="774" />
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1510" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1511" />
             <source>Export</source>
             <translation>Exportar</translation>
         </message>
@@ -3369,7 +3369,7 @@ de {2}</translation>
             <translation>La sesión está ocupada; la tabla se cargará cuando termine.</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2179" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2180" />
             <source>1 row copied</source>
             <translation>1 fila copiada</translation>
         </message>
@@ -3453,12 +3453,12 @@ de {2}</translation>
             <translation>Todos los filtros</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2055" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2056" />
             <source>1 cell</source>
             <translation>1 celda</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2086" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2087" />
             <source>Filter</source>
             <translation>Filtrar</translation>
         </message>
@@ -3469,7 +3469,7 @@ de {2}</translation>
         </message>
         <message>
             <location filename="../../geoduck/ui/pro/grid.py" line="1759" />
-            <location filename="../../geoduck/ui/pro/grid.py" line="2008" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2009" />
             <source>GeoDuck is busy: try again when it finishes</source>
             <translation>GeoDuck está ocupado: inténtalo cuando termine</translation>
         </message>
@@ -3494,62 +3494,62 @@ de {2}</translation>
             <translation>Búsqueda</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2074" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2075" />
             <source>Contains</source>
             <translation>Contiene</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2075" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2076" />
             <source>Does not contain</source>
             <translation>No contiene</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2077" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2078" />
             <source>Greater than</source>
             <translation>Mayor que</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2078" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2079" />
             <source>Less than</source>
             <translation>Menor que</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2079" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2080" />
             <source>Greater or equal</source>
             <translation>Mayor o igual</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2080" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2081" />
             <source>Less or equal</source>
             <translation>Menor o igual</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2081" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2082" />
             <source>Between…</source>
             <translation>Entre…</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2083" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2084" />
             <source>Only empty</source>
             <translation>Solo vacíos</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2084" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2085" />
             <source>Without empty</source>
             <translation>Sin vacíos</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2101" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2102" />
             <source>Copy with headers</source>
             <translation>Copiar con encabezados</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2179" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2180" />
             <source>{} rows copied</source>
             <translation>{} filas copiadas</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2206" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2207" />
             <source>nulls {}</source>
             <translation>nulos {}</translation>
         </message>
@@ -3574,37 +3574,37 @@ de {2}</translation>
             <translation>fila {0}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2055" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2056" />
             <source>{} cells</source>
             <translation>{} celdas</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2072" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2073" />
             <source>Equal to these values</source>
             <translation>Igual a estos valores</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2072" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2073" />
             <source>Equal to</source>
             <translation>Igual a</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2073" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2074" />
             <source>Not equal to these values</source>
             <translation>Distinto de estos valores</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2073" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2074" />
             <source>Not equal to</source>
             <translation>Distinto de</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2203" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2204" />
             <source>min {}</source>
             <translation>mín {}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2205" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2206" />
             <source>max {}</source>
             <translation>máx {}</translation>
         </message>
@@ -3631,12 +3631,12 @@ de {2}</translation>
             <translation>sin SRC</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2010" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2011" />
             <source>Copying {} rows…</source>
             <translation>Copiando {} filas…</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/grid.py" line="2058" />
+            <location filename="../../geoduck/ui/pro/grid.py" line="2059" />
             <source>and {} more</source>
             <translation>y {} más</translation>
         </message>
@@ -4329,29 +4329,29 @@ de {2}</translation>
             <translation>Ejecutar selección</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1035" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1036" />
             <source>Preparing…</source>
             <translation>Preparando…</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1454" />
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1510" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1455" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1511" />
             <source>Save query</source>
             <translation>Guardar consulta</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1454" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1455" />
             <location filename="../../geoduck/ui/pro/workspace.py" line="1659" />
             <source>SQL files (*.sql)</source>
             <translation>Archivos SQL (*.sql)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1475" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1476" />
             <source>A file name cannot have / \ : * ? &lt; &gt; | or quotes</source>
             <translation>Un nombre de archivo no puede tener / \ : * ? &lt; &gt; | ni comillas</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1649" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1650" />
             <source>Keywords in upper case while typing</source>
             <translation>Palabras clave en mayúsculas al escribir</translation>
         </message>
@@ -4387,62 +4387,62 @@ de {2}</translation>
             <translation>Ejecuta una consulta para ver aquí su resultado.</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1134" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1135" />
             <source>may be out of date</source>
             <translation>puede estar desactualizado</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1246" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1247" />
             <source>SQL check · not run yet</source>
             <translation>Revisión del SQL · aún no se ejecutó</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1273" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1274" />
             <source>The SQL changed since it ran: run it again to fix this error</source>
             <translation>El SQL cambió desde que se ejecutó: vuelve a ejecutarlo para arreglar este error</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1277" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1278" />
             <source>Choose file</source>
             <translation>Elegir archivo</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1277" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1278" />
             <source>All files (*)</source>
             <translation>Todos los archivos (*)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1632" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1633" />
             <source>Find…</source>
             <translation>Buscar…</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1633" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1634" />
             <source>Replace…</source>
             <translation>Reemplazar…</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1634" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1635" />
             <source>Go to line…</source>
             <translation>Ir a la línea…</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1635" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1636" />
             <source>Comment or uncomment</source>
             <translation>Comentar o descomentar</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1636" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1637" />
             <source>Format SQL</source>
             <translation>Formatear SQL</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1637" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1638" />
             <source>Upper or lower case</source>
             <translation>Mayúsculas o minúsculas</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1638" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1639" />
             <source>Show parameters</source>
             <translation>Ver parámetros</translation>
         </message>
@@ -4462,32 +4462,32 @@ de {2}</translation>
             <translation>Error en la línea {0}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1060" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1061" />
             <source>Saving the result was cancelled: rows are read by running the query again</source>
             <translation>Se canceló el guardado del resultado: las filas se leen repitiendo la consulta</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1130" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1131" />
             <source>Rows {} of more than {}</source>
             <translation>Filas {} de más de {}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1505" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1506" />
             <source>Query saved in {}</source>
             <translation>Consulta guardada en {}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1573" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1574" />
             <source>«spatial» is already loaded: run the query again</source>
             <translation>«spatial» ya está cargada: vuelve a ejecutar la consulta</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1582" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1583" />
             <source>«spatial» is loaded: run the query again</source>
             <translation>«spatial» está cargada: vuelve a ejecutar la consulta</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1644" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1645" />
             <source>Wrap long lines</source>
             <translation>Ajustar líneas largas</translation>
         </message>
@@ -4507,47 +4507,47 @@ de {2}</translation>
             <translation>Ejecutar todo ({} sentencias)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1294" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1295" />
             <source>The folder «{}» does not exist either</source>
             <translation>La carpeta «{}» tampoco existe</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1350" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1351" />
             <source>{} OK · {} with error</source>
             <translation>{} OK · {} con error</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1482" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1483" />
             <source>«{}» already exists in that folder: the query keeps its name</source>
             <translation>«{}» ya existe en esa carpeta: la consulta conserva su nombre</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1355" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1356" />
             <source>{} OK</source>
             <translation>{} OK</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1487" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1488" />
             <source>The file could not be renamed: {}</source>
             <translation>No se pudo renombrar el archivo: {}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1501" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1502" />
             <source>The query could not be saved: {}</source>
             <translation>No se pudo guardar la consulta: {}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1063" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1064" />
             <source>The result could not be saved: {0}</source>
             <translation>No se pudo guardar el resultado: {0}</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1352" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1353" />
             <source>{} not run</source>
             <translation>{} sin ejecutar</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/pro/query_page.py" line="1585" />
+            <location filename="../../geoduck/ui/pro/query_page.py" line="1586" />
             <source>«spatial» could not be loaded: {}</source>
             <translation>No se pudo cargar «spatial»: {}</translation>
         </message>
