@@ -118,14 +118,7 @@ class AboutDialog(QDialog):
         self.trademark.setProperty("geoduck", "muted")
         self.trademark.setWordWrap(True)
 
-        note = QLabel(
-            tr(
-                "Alpha version: it may change without notice. Certified compatibility on Windows is "
-                "pending; see «Environment diagnostics» for your installation."
-            )
-        )
-        note.setProperty("geoduck", "note")  # the brand's amber stripe
-        note.setWordWrap(True)
+        note = self._build_note()
 
         close = QPushButton(tr("Close"))
         close.setProperty("geoduck", "primary")
@@ -151,6 +144,20 @@ class AboutDialog(QDialog):
         layout.addWidget(self.trademark)
         layout.addWidget(note)
         layout.addLayout(buttons)
+
+    def _build_note(self) -> QLabel:
+        # only a pre-release (Alpha, Beta, RC) carries the warning; a stable version has none
+        note = QLabel(
+            tr(
+                "Test version ({0}): it may change without notice. Please report any problem; see "
+                "«Environment diagnostics» for your installation."
+            ).format(release_stage(__version__))
+        )
+        note.setProperty("geoduck", "note")  # the brand's amber stripe
+        note.setWordWrap(True)
+        note.setVisible(bool(release_stage(__version__)))
+        self.note = note
+        return note
 
     def _build_header(self, palette: theme.Palette) -> QHBoxLayout:
         """Icon, name and version in one label: no tagline, the brand speaks for itself (#142)."""

@@ -21,6 +21,7 @@ from geoduck.domain.i18n import tr
 from geoduck.domain.notebook import Cell, Notebook
 from geoduck.domain.session import ErrorCause, SessionState
 from geoduck.domain.sql import RunScope, StatementStatus
+from geoduck.domain.versions import release_stage
 from geoduck.ui.pro.drag import PlacesDropHandler
 from geoduck.ui.pro.history import ERROR, HistoryPage
 from geoduck.ui.pro.load import COPY
@@ -518,7 +519,7 @@ def test_about_shows_version_license_links_and_components(plugin):
     assert coordinator.engine_info.duckdb_version in texts
     assert "@" not in texts  # no email
     assert item.about_action.text() == "About GeoDuck…"
-    assert version_text() == f"Version {__version__} · Alpha"
+    assert version_text() == f"Version {__version__} · {release_stage(__version__)}".rstrip(" ·")
     footer = " ".join(w.text() for w in item.content.sidebar.findChildren(QLabel))
     assert f"v{__version__}" in footer
 

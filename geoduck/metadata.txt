@@ -6,18 +6,21 @@ description=DuckDB in QGIS: spatial SQL and layers in both directions.
 description[es]=DuckDB en QGIS: SQL espacial y capas en los dos sentidos.
 about=GeoDuck brings DuckDB to QGIS: SQL queries and layers that go back and forth between QGIS and DuckDB.
 
-    STATUS: Alpha (0.13.0a2, Public Alpha). It may have bugs and change without notice; try it with copies of your data.
+    STATUS: Release candidate (1.0.0rc1). The last test before the stable 1.0.0; please report any problem.
 
     EXTERNAL DEPENDENCIES (not included in the plugin): the Python packages "duckdb" (>= 1.5.4) and "pyarrow", installed in the QGIS Python. Use "Environment diagnostics" in GeoDuck to check them; it shows the exact command to install duckdb. The DuckDB "spatial" extension is optional.
 about[es]=GeoDuck lleva DuckDB a QGIS: consultas SQL y capas que van y vuelven entre QGIS y DuckDB.
 
-    ESTADO: Alpha (0.13.0a2, Alfa pública). Puede tener errores y cambiar sin aviso; pruébelo con copias de sus datos.
+    ESTADO: Versión candidata (1.0.0rc1). La última prueba antes de la 1.0.0 estable; por favor, reporte cualquier problema.
 
     DEPENDENCIAS EXTERNAS (no incluidas en el complemento): los paquetes de Python «duckdb» (>= 1.5.4) y «pyarrow», instalados en el Python de QGIS. Use «Diagnóstico del entorno» en GeoDuck para comprobarlos; muestra el comando exacto para instalar duckdb. La extensión DuckDB «spatial» es opcional.
-version=0.13.0a2
+version=1.0.0rc1
 author=eribertocz
 email=eribertocz@gmail.com
-changelog=0.13.0a2 (Public Alpha)
+changelog=1.0.0rc1 (Release candidate)
+    - Release candidate for 1.0.0: no new features, only checks before the stable release.
+    - The guide explains how to install DuckDB step by step.
+    0.13.0a2 (Public Alpha)
     - Passes the plugins.qgis.org security scan (no assert; reviewed SQL builders).
     0.13.0a1 (Public Alpha)
     - First public release: open source repository, user guide online.

@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: User guide
+    url: https://eribertocz.github.io/geoduck/
+    about: How to use GeoDuck, common errors and FAQ.
+  - name: Report a security problem
+    url: https://github.com/eribertocz/geoduck/security/advisories/new
+    about: Please report security problems privately, not as a public issue.
