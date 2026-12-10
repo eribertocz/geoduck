@@ -1,5 +1,9 @@
 # What's new
 
+## 1.0.0rc2
+
+- GeoDuck follows the QGIS dark theme on Windows too.
+
 ## 1.0.0rc1
 
 - **Release candidate for 1.0.0**: no new features. If something does not work,

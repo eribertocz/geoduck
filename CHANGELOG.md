@@ -4,6 +4,12 @@ All notable changes to GeoDuck. The format is based on [Keep a Changelog](https:
 versions follow PEP 440 (`1.0.0rc1`, `1.0.0`), Git tags `v1.0.0rc1`. From 1.0.0 on, versions follow Semantic
 Versioning: `1.0.x` for fixes, `1.x.0` for new features.
 
+## [1.0.0rc2] — 2026-12-09 · Release candidate
+
+### Fixed
+- On Windows, GeoDuck's window stayed light with the QGIS «Night Mapping» theme (Qt's native style gives
+  widgets the system's light palette): GeoDuck now reads the active QGIS theme's own palette.
+
 ## [1.0.0rc1] — 2026-12-07 · Release candidate
 
 ### Added
@@ -138,6 +144,7 @@ Versioning: `1.0.x` for fixes, `1.x.0` for new features.
 - `0.3.0a1` SQL execution · `0.2.0a1` connections · `0.1.0a1` foundation (dockable panel, diagnostics, in-memory
   DuckDB session).
 
+[1.0.0rc2]: https://github.com/eribertocz/geoduck/releases/tag/v1.0.0rc2
 [1.0.0rc1]: https://github.com/eribertocz/geoduck/releases/tag/v1.0.0rc1
 [0.13.0a2]: https://github.com/eribertocz/geoduck/releases/tag/v0.13.0a2
 [0.13.0a1]: https://github.com/eribertocz/geoduck/releases/tag/v0.13.0a1
