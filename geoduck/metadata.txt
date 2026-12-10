@@ -14,7 +14,7 @@ version=1.0.0
 author=eribertocz
 email=eribertocz@gmail.com
 changelog=1.0.0 (Stable)
-    - First stable release: SQL editor and notebook, tables of any size, load into QGIS (copy or connected), send QGIS layers and files to DuckDB, export, spatial index, built-in guide, English and Spanish.
+    - First stable release: SQL editor with query tabs, tables of any size, load into QGIS (copy or connected), send QGIS layers and files to DuckDB, export, spatial index, built-in user guide; interface in English and Spanish.
     - The «active» badge reads well in the dark theme.
     1.0.0rc2 (Release candidate)
     - Follows the QGIS dark theme («Night Mapping») on Windows too.
@@ -58,7 +58,7 @@ changelog=1.0.0 (Stable)
     - "Send to DuckDB..." in the vector layer menu and "Import QGIS layers..." in "+": copies one or more layers (or their selection) to DuckDB tables with geometry and CRS, in a single transaction.
     - Progress with "Cancel" and a final notice with "Open" and "Undo".
     0.8.0a1 (Notebook and SQL Professional)
-    - SQL cells with their own database and result; export results to CSV or Parquet (GeoParquet).
+    - SQL cells with their own database and result (replaced by query tabs in 0.10.0a1); export results to CSV or Parquet (GeoParquet).
     - Autocompletion of databases, tables, columns and functions; interface in English and Spanish following QGIS.
     0.6.0a1 (Workspace UX and Spatial Confidence)
     - GeoDuck in its own window or docked as a panel; explorer with search; typed results; several geometry columns, WKB/WKT and correct CRS.
