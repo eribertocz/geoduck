@@ -1,5 +1,10 @@
 # What's new
 
+## 1.1.0
+
+- **♥ Support GeoDuck** in **? › About**: GeoDuck is free; if it helps your work, you can support it on GitHub
+  Sponsors. It is only a link, never a popup.
+
 ## 1.0.0
 
 - **First stable release.** Thank you to everyone who tried the previous versions.

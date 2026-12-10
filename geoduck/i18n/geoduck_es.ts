@@ -2255,28 +2255,28 @@
             <translation>{0} (reparada)</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/about_dialog.py" line="36" />
+            <location filename="../../geoduck/ui/about_dialog.py" line="38" />
             <source>Version</source>
             <translation>Versión</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/about_dialog.py" line="60" />
+            <location filename="../../geoduck/ui/about_dialog.py" line="62" />
             <source>Performance</source>
             <translation>Rendimiento</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/about_dialog.py" line="85" />
+            <location filename="../../geoduck/ui/about_dialog.py" line="87" />
             <location filename="../../geoduck/ui/pro/workspace.py" line="1815" />
             <source>About GeoDuck</source>
             <translation>Acerca de GeoDuck</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/about_dialog.py" line="117" />
+            <location filename="../../geoduck/ui/about_dialog.py" line="120" />
             <source>DuckDB is a trademark of the DuckDB Foundation.</source>
             <translation>DuckDB es una marca de la DuckDB Foundation.</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/about_dialog.py" line="123" />
+            <location filename="../../geoduck/ui/about_dialog.py" line="126" />
             <location filename="../../geoduck/ui/pro/add_layers.py" line="1190" />
             <location filename="../../geoduck/ui/pro/export_progress.py" line="138" />
             <location filename="../../geoduck/ui/pro/load_window.py" line="408" />
@@ -2286,19 +2286,24 @@
             <translation>Cerrar</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/about_dialog.py" line="151" />
+            <location filename="../../geoduck/ui/about_dialog.py" line="154" />
             <source>Test version ({0}): it may change without notice. Please report any problem; see «Environment diagnostics» for your installation.</source>
             <translation>Versión de prueba ({0}): puede cambiar sin aviso. Por favor, reporte cualquier problema; consulte «Diagnóstico del entorno» para su instalación.</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/about_dialog.py" line="109" />
+            <location filename="../../geoduck/ui/about_dialog.py" line="111" />
             <source>Repository</source>
             <translation>Repositorio</translation>
         </message>
         <message>
-            <location filename="../../geoduck/ui/about_dialog.py" line="110" />
+            <location filename="../../geoduck/ui/about_dialog.py" line="112" />
             <source>Report a problem</source>
             <translation>Informar de un problema</translation>
+        </message>
+        <message>
+            <location filename="../../geoduck/ui/about_dialog.py" line="114" />
+            <source>Support GeoDuck</source>
+            <translation>Apoyar GeoDuck</translation>
         </message>
         <message>
             <location filename="../../geoduck/ui/attach_dialog.py" line="39" />

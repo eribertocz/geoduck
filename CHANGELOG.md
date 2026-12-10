@@ -4,6 +4,15 @@ All notable changes to GeoDuck. The format is based on [Keep a Changelog](https:
 versions follow PEP 440 (`1.0.0rc1`, `1.0.0`), Git tags `v1.0.0rc1`. From 1.0.0 on, versions follow Semantic
 Versioning: `1.0.x` for fixes, `1.x.0` for new features.
 
+## [1.1.0] — 2026-12-10
+
+### Added
+- «♥ Support GeoDuck» at the end of the links in About: an optional link to GitHub Sponsors. GeoDuck never
+  shows it anywhere else and stays the same for everyone.
+
+### Changed
+- The 1.0.0 notes say «query tabs» (the notebook was replaced in 0.10) and that the guide is in English.
+
 ## [1.0.0] — 2026-12-09 · Stable
 
 First stable release. GeoDuck brings DuckDB to QGIS: SQL editor with query tabs, tables of any size, load into QGIS
@@ -153,6 +162,7 @@ and an interface in English and Spanish. It is no longer marked experimental in 
 - `0.3.0a1` SQL execution · `0.2.0a1` connections · `0.1.0a1` foundation (dockable panel, diagnostics, in-memory
   DuckDB session).
 
+[1.1.0]: https://github.com/eribertocz/geoduck/releases/tag/v1.1.0
 [1.0.0]: https://github.com/eribertocz/geoduck/releases/tag/v1.0.0
 [1.0.0rc2]: https://github.com/eribertocz/geoduck/releases/tag/v1.0.0rc2
 [1.0.0rc1]: https://github.com/eribertocz/geoduck/releases/tag/v1.0.0rc1
