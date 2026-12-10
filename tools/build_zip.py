@@ -54,9 +54,12 @@ def validate_metadata(version: str) -> list[str]:
     errors = [f"metadata.txt: missing «{key}»" for key in REQUIRED if not general.get(key, "").strip()]
     if general.get("version") != version:
         errors.append(f"metadata.txt version={general.get('version')} ≠ __version__={version}")
-    if not re.fullmatch(r"\d+\.\d+\.\d+(a|b|rc)\d+", version):
+    if not re.fullmatch(r"\d+\.\d+\.\d+((a|b|rc)\d+)?", version):
+        errors.append(f"Version {version} is not X.Y.Z or a pre-release X.Y.Z(a|b|rc)N (PEP 440)")
+    stable = re.fullmatch(r"\d+\.\d+\.\d+", version) is not None
+    if stable == (general.get("experimental", "").strip().lower() == "true"):
         errors.append(
-            f"Version {version} is not an Alpha/Beta/RC pre-release (no stable release is published)"
+            "metadata.txt: experimental must be False for a stable version and True for a pre-release"
         )
     # plugins.qgis.org: QGIS 4 support comes from qgisMaximumVersion; supportsQt6 is deprecated.
     if general.get("qgisMaximumVersion", "") < "4.99":
