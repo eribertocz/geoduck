@@ -6,7 +6,7 @@ Versioning: `1.0.x` for fixes, `1.x.0` for new features.
 
 ## [1.0.0] — 2026-12-09 · Stable
 
-First stable release. GeoDuck brings DuckDB to QGIS: SQL editor and notebook, tables of any size, load into QGIS
+First stable release. GeoDuck brings DuckDB to QGIS: SQL editor with query tabs, tables of any size, load into QGIS
 as a copy or a connected layer, send QGIS layers and files to DuckDB, export, spatial index, a built-in user guide,
 and an interface in English and Spanish. It is no longer marked experimental in the QGIS plugin repository.
 
