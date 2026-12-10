@@ -1,5 +1,10 @@
 # What's new
 
+## 1.0.0
+
+- **First stable release.** Thank you to everyone who tried the previous versions.
+- The «active» badge reads well in the dark theme.
+
 ## 1.0.0rc2
 
 - GeoDuck follows the QGIS dark theme on Windows too.

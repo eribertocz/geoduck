@@ -6,18 +6,17 @@ description=DuckDB in QGIS: spatial SQL and layers in both directions.
 description[es]=DuckDB en QGIS: SQL espacial y capas en los dos sentidos.
 about=GeoDuck brings DuckDB to QGIS: SQL queries and layers that go back and forth between QGIS and DuckDB.
 
-    STATUS: Release candidate (1.0.0rc2). The last test before the stable 1.0.0; please report any problem.
-
     EXTERNAL DEPENDENCIES (not included in the plugin): the Python packages "duckdb" (>= 1.5.4) and "pyarrow", installed in the QGIS Python. Use "Environment diagnostics" in GeoDuck to check them; it shows the exact command to install duckdb. The DuckDB "spatial" extension is optional.
 about[es]=GeoDuck lleva DuckDB a QGIS: consultas SQL y capas que van y vuelven entre QGIS y DuckDB.
 
-    ESTADO: Versión candidata (1.0.0rc2). La última prueba antes de la 1.0.0 estable; por favor, reporte cualquier problema.
-
     DEPENDENCIAS EXTERNAS (no incluidas en el complemento): los paquetes de Python «duckdb» (>= 1.5.4) y «pyarrow», instalados en el Python de QGIS. Use «Diagnóstico del entorno» en GeoDuck para comprobarlos; muestra el comando exacto para instalar duckdb. La extensión DuckDB «spatial» es opcional.
-version=1.0.0rc2
+version=1.0.0
 author=eribertocz
 email=eribertocz@gmail.com
-changelog=1.0.0rc2 (Release candidate)
+changelog=1.0.0 (Stable)
+    - First stable release: SQL editor and notebook, tables of any size, load into QGIS (copy or connected), send QGIS layers and files to DuckDB, export, spatial index, built-in guide, English and Spanish.
+    - The «active» badge reads well in the dark theme.
+    1.0.0rc2 (Release candidate)
     - Follows the QGIS dark theme («Night Mapping») on Windows too.
     1.0.0rc1 (Release candidate)
     - Release candidate for 1.0.0: no new features, only checks before the stable release.
@@ -77,6 +76,6 @@ tracker=https://github.com/eribertocz/geoduck/issues
 repository=https://github.com/eribertocz/geoduck
 category=Database
 icon=resources/icon.svg
-experimental=True
+experimental=False
 deprecated=False
 hasProcessingProvider=no

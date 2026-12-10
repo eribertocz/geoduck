@@ -296,7 +296,7 @@ class _NavDelegate(QStyledItemDelegate):
         width = QFontMetrics(bold).horizontalAdvance(text) + 12
         pill = QRectF(area.right() - width, area.center().y() - 8, width, 16)
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(QColor(self.colors.accent))
+        painter.setBrush(QColor(self.colors.accent_fill))  # `on_accent` reads on it (≥ 4.5:1), also in dark
         painter.drawRoundedRect(pill, 8, 8)
         painter.setPen(QColor(self.colors.on_accent))
         painter.drawText(pill, int(Qt.AlignmentFlag.AlignCenter), text)
