@@ -158,3 +158,27 @@ def test_icons_for_stylesheets_are_png_files(qgis_app):
     path = Path(icons.file("chevron-down", LIGHT.muted))
     assert path.is_file() and path.suffix == ".png"
     assert icons.file("chevron-down", LIGHT.muted) == path.as_posix()  # once per name and colour
+
+
+def test_a_dark_qgis_theme_wins_over_a_light_native_palette(qgis_app, monkeypatch):
+    """On Windows, Qt's native style can give widgets the system's light palette while QGIS shows «Night
+    Mapping» with a stylesheet: GeoDuck reads the active theme's own palette and turns dark too."""
+    from qgis.core import QgsApplication
+
+    from geoduck.ui import theme
+
+    folder = QgsApplication.uiThemes().get("Night Mapping")
+    if not folder:
+        pytest.skip("this QGIS has no «Night Mapping» theme")
+    monkeypatch.setattr(QgsApplication, "themeName", staticmethod(lambda: "Night Mapping"))
+    colors = style.apply(root(dark=False))
+    assert colors.dark and theme.is_dark(root(dark=False))
+    assert (colors.bg, colors.side, colors.text) == ("#202020", "#535353", "#dddddd")
+
+
+def test_the_default_theme_keeps_the_widget_palette(qgis_app, monkeypatch):
+    from qgis.core import QgsApplication
+
+    monkeypatch.setattr(QgsApplication, "themeName", staticmethod(lambda: "default"))
+    assert not style.apply(root(dark=False)).dark
+    assert style.apply(root(dark=True)).dark

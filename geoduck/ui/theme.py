@@ -10,6 +10,8 @@ only what those selectors apply.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
 
 from qgis.PyQt.QtGui import QColor, QPalette
 from qgis.PyQt.QtWidgets import QWidget
@@ -98,9 +100,55 @@ DARK = Palette(
 )
 
 
+#: Qt colour roles as numbered in a QGIS theme's `palette.txt` (QPalette.ColorRole values).
+_ROLES = {"text": 6, "base": 9, "window": 10}
+
+
+@lru_cache(maxsize=4)
+def _theme_palette(folder: str) -> dict[str, str]:
+    """The colours of a QGIS UI theme from its `palette.txt` («role:#rgb» lines); empty if it has none."""
+    found: dict[str, str] = {}
+    path = Path(folder) / "palette.txt"
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return found
+    roles = {number: name for name, number in _ROLES.items()}
+    for line in lines:
+        number, _, color = line.partition(":")
+        if number.strip().isdigit() and int(number) in roles:
+            found[roles[int(number)]] = QColor(color.strip()).name()
+    return found
+
+
+def qgis_theme_colors(widget: QWidget) -> tuple[str, str, str]:
+    """Base, window and text colours of the QGIS UI theme («Night Mapping», «Blend of Gray»…).
+
+    The widget palette is read first. On Windows, Qt's native style may hand widgets the system's light
+    palette even when QGIS uses a dark theme (it styles QGIS with a stylesheet), so the active theme's own
+    `palette.txt` wins when there is one. Only read, never changed (ADR-0011)."""
+    palette = widget.palette()
+    role = QPalette.ColorRole
+    colors = {
+        "base": palette.color(role.Base).name(),
+        "window": palette.color(role.Window).name(),
+        "text": palette.color(role.Text).name(),
+    }
+    try:
+        from qgis.core import QgsApplication  # noqa: PLC0415 - only inside QGIS
+
+        name = QgsApplication.themeName()
+        folder = QgsApplication.uiThemes().get(name, "") if name and name != "default" else ""
+    except (ImportError, RuntimeError, AttributeError):
+        folder = ""
+    if folder:
+        colors.update(_theme_palette(folder))
+    return colors["base"], colors["window"], colors["text"]
+
+
 def is_dark(widget: QWidget) -> bool:
-    """The QGIS theme is dark if its palette background is."""
-    return widget.palette().color(QPalette.ColorRole.Window).lightness() < 128
+    """The QGIS theme is dark if its window background is."""
+    return QColor(qgis_theme_colors(widget)[1]).lightness() < 128
 
 
 def palette_for(widget: QWidget) -> Palette:

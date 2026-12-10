@@ -15,9 +15,10 @@ from __future__ import annotations
 from functools import lru_cache
 
 from qgis.PyQt.QtCore import QT_VERSION_STR
-from qgis.PyQt.QtGui import QFont, QFontDatabase, QPalette
+from qgis.PyQt.QtGui import QFont, QFontDatabase
 from qgis.PyQt.QtWidgets import QWidget
 
+from geoduck.ui import theme
 from geoduck.ui.pro import icons, tokens
 from geoduck.ui.pro.tokens import FONT_FAMILIES, METRICS, MONO_FAMILIES, Colors, mix
 
@@ -40,8 +41,8 @@ def first_family(candidates: tuple[str, ...]) -> str:
 
 
 def is_dark(widget: QWidget) -> bool:
-    """The QGIS theme is dark if its palette background is (Workspace Pro follows it)."""
-    return widget.palette().color(QPalette.ColorRole.Window).lightness() < 128
+    """The QGIS theme is dark if its window background is (Workspace Pro follows it)."""
+    return theme.is_dark(widget)
 
 
 @lru_cache(maxsize=8)
@@ -51,14 +52,8 @@ def _colors(base: str, window: str, text: str, dark: bool) -> Colors:
 
 def colors_for(widget: QWidget) -> Colors:
     """GeoDuck's colours in the widget's QGIS theme (#142): neutrals from its palette, teal of its own."""
-    palette = widget.palette()
-    role = QPalette.ColorRole
-    return _colors(
-        palette.color(role.Base).name(),
-        palette.color(role.Window).name(),
-        palette.color(role.Text).name(),
-        is_dark(widget),
-    )
+    base, window, text = theme.qgis_theme_colors(widget)
+    return _colors(base, window, text, theme.is_dark(widget))
 
 
 def ui_font(size: int = METRICS.font, *, mono: bool = False, bold: bool = False) -> QFont:
