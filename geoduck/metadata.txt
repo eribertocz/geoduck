@@ -14,7 +14,7 @@ version=1.0.0
 author=eribertocz
 email=eribertocz@gmail.com
 changelog=1.0.0 (Stable)
-    - First stable release: SQL editor with query tabs, tables of any size, load into QGIS (copy or connected), send QGIS layers and files to DuckDB, export, spatial index, built-in guide, English and Spanish.
+    - First stable release: SQL editor with query tabs, tables of any size, load into QGIS (copy or connected), send QGIS layers and files to DuckDB, export, spatial index, built-in user guide; interface in English and Spanish.
     - The «active» badge reads well in the dark theme.
     1.0.0rc2 (Release candidate)
     - Follows the QGIS dark theme («Night Mapping») on Windows too.
