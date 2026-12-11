@@ -4,6 +4,12 @@ All notable changes to GeoDuck. The format is based on [Keep a Changelog](https:
 versions follow PEP 440 (`1.0.0rc1`, `1.0.0`), Git tags `v1.0.0rc1`. From 1.0.0 on, versions follow Semantic
 Versioning: `1.0.x` for fixes, `1.x.0` for new features.
 
+## [1.1.1] — 2026-12-10
+
+### Fixed
+- Passes the plugins.qgis.org Qt6 check: geometry validation uses `Qgis.GeometryValidationEngine.Geos`
+  (QGIS 3.22+) instead of the old `QgsGeometry.ValidatorGeos` fallback.
+
 ## [1.1.0] — 2026-12-10
 
 ### Added
@@ -162,6 +168,7 @@ and an interface in English and Spanish. It is no longer marked experimental in 
 - `0.3.0a1` SQL execution · `0.2.0a1` connections · `0.1.0a1` foundation (dockable panel, diagnostics, in-memory
   DuckDB session).
 
+[1.1.1]: https://github.com/eribertocz/geoduck/releases/tag/v1.1.1
 [1.1.0]: https://github.com/eribertocz/geoduck/releases/tag/v1.1.0
 [1.0.0]: https://github.com/eribertocz/geoduck/releases/tag/v1.0.0
 [1.0.0rc2]: https://github.com/eribertocz/geoduck/releases/tag/v1.0.0rc2

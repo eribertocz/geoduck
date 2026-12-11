@@ -41,8 +41,8 @@ class CancelledError(GeoDuckError):
 
 
 def _geos_engine() -> Any:
-    engine = getattr(Qgis, "GeometryValidationEngine", None)
-    return engine.Geos if engine is not None else QgsGeometry.ValidatorGeos
+    # Qgis.GeometryValidationEngine exists since QGIS 3.22; GeoDuck needs 3.34.
+    return Qgis.GeometryValidationEngine.Geos
 
 
 def _reason(g: QgsGeometry) -> str:

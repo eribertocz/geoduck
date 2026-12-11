@@ -3,7 +3,7 @@
 **DuckDB in QGIS: spatial SQL and layers in both directions.**
 
 
-> **Status: stable (`1.1.0`).** Install it from **Plugins › Manage and Install Plugins** in QGIS. Found a
+> **Status: stable (`1.1.1`).** Install it from **Plugins › Manage and Install Plugins** in QGIS. Found a
 > problem? [Report it](https://github.com/eribertocz/geoduck/issues/new/choose).
 
 GeoDuck is a desktop plugin for **QGIS 3 and QGIS 4**, written in Python, that brings **DuckDB** to QGIS.
@@ -28,7 +28,8 @@ GeoDuck is a desktop plugin for **QGIS 3 and QGIS 4**, written in Python, that b
 | `0.13.0a2` — Public Alpha | Public repository, guide online, filters as plain SQL, plugins.qgis.org | Published (pre-release) |
 | `1.0.0rc2` — Release candidate | Issue templates, security policy, install guide, dark theme on Windows | Published (pre-release) |
 | `1.0.0` — Stable | First stable release; `1.0.x` for fixes, `1.x` for new features | Published |
-| `1.1.0` | «♥ Support GeoDuck» link in About | Ready, pending release |
+| `1.1.0` | «♥ Support GeoDuck» link in About | Published |
+| `1.1.1` | Passes the plugins.qgis.org Qt6 check | Ready, pending release |
 
 The full roadmap is in [`spec/docs/roadmap.md`](spec/docs/roadmap.md); published versions are in
 [Releases](https://github.com/eribertocz/geoduck/releases). What changed in each version:
