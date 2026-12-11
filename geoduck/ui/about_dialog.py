@@ -27,6 +27,8 @@ from geoduck.ui.i18n import tr
 from geoduck.ui.pro.tokens import BRAND_DEEP
 
 REPOSITORY = "https://github.com/eribertocz/geoduck"
+#: GitHub Sponsors: optional, only a link here (never a popup, a notice or a prompt).
+SPONSOR_URL = "https://github.com/sponsors/eribertocz"
 _ICON = Path(__file__).resolve().parent.parent / "resources" / "icon.svg"
 
 
@@ -108,7 +110,8 @@ class AboutDialog(QDialog):
             _performance_link(link)
             + f'<a style="{link}" href="{REPOSITORY}">{tr("Repository")}</a> &nbsp;·&nbsp; '
             f'<a style="{link}" href="{REPOSITORY}/issues">{tr("Report a problem")}</a> &nbsp;·&nbsp; '
-            f'<a style="{link}" href="{REPOSITORY}/blob/main/LICENSE">GPL-2.0-or-later</a>'
+            f'<a style="{link}" href="{REPOSITORY}/blob/main/LICENSE">GPL-2.0-or-later</a> &nbsp;·&nbsp; '
+            f'<a style="{link}" href="{SPONSOR_URL}">♥ {tr("Support GeoDuck")}</a>'
         )
         self.links.setTextFormat(Qt.TextFormat.RichText)
         self.links.setOpenExternalLinks(True)

@@ -3,7 +3,7 @@
 **DuckDB in QGIS: spatial SQL and layers in both directions.**
 
 
-> **Status: stable (`1.0.0`).** Install it from **Plugins › Manage and Install Plugins** in QGIS. Found a
+> **Status: stable (`1.1.0`).** Install it from **Plugins › Manage and Install Plugins** in QGIS. Found a
 > problem? [Report it](https://github.com/eribertocz/geoduck/issues/new/choose).
 
 GeoDuck is a desktop plugin for **QGIS 3 and QGIS 4**, written in Python, that brings **DuckDB** to QGIS.
@@ -27,7 +27,8 @@ GeoDuck is a desktop plugin for **QGIS 3 and QGIS 4**, written in Python, that b
 | `0.12.0a1` — Reliability & distribution | Crash recovery, safety prompts, recent databases, clean uninstall, tested on Windows | Published (pre-release) |
 | `0.13.0a2` — Public Alpha | Public repository, guide online, filters as plain SQL, plugins.qgis.org | Published (pre-release) |
 | `1.0.0rc2` — Release candidate | Issue templates, security policy, install guide, dark theme on Windows | Published (pre-release) |
-| `1.0.0` — Stable | First stable release; `1.0.x` for fixes, `1.x` for new features | Ready, pending release |
+| `1.0.0` — Stable | First stable release; `1.0.x` for fixes, `1.x` for new features | Published |
+| `1.1.0` | «♥ Support GeoDuck» link in About | Ready, pending release |
 
 The full roadmap is in [`spec/docs/roadmap.md`](spec/docs/roadmap.md); published versions are in
 [Releases](https://github.com/eribertocz/geoduck/releases). What changed in each version:
@@ -80,3 +81,8 @@ GeoDuck is released under the **GNU General Public License v2.0 or later** (`GPL
 [`LICENSE`](LICENSE) and the dependency analysis in [`docs/licensing.md`](docs/licensing.md).
 
 DuckDB is a trademark of the DuckDB Foundation. GeoDuck is an independent community project.
+
+## Support
+
+GeoDuck is free and stays the same for everyone. If it helps your work, you can
+[support it on GitHub Sponsors](https://github.com/sponsors/eribertocz) ♥

@@ -5,6 +5,11 @@
 DuckDB 1.5.4 or later (1.5.6 or 2.x recommended), installed in the QGIS Python. **? › Environment diagnostics**
 checks it and tells you how to install it.
 
+## Is GeoDuck free? {#support}
+
+Yes, and it stays the same for everyone (GPL-2.0-or-later). If it helps your work, you can
+[support it on GitHub Sponsors](https://github.com/sponsors/eribertocz); it is optional.
+
 ## How do I install DuckDB? {#install-duckdb}
 
 GeoDuck never installs anything by itself. To install DuckDB once:

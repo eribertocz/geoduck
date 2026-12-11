@@ -71,3 +71,14 @@ def test_only_a_pre_release_carries_the_test_version_note(qgis_app, monkeypatch,
     dialog = AboutDialog(None, None)
     assert dialog.note.isVisibleTo(dialog) is warned
     dialog.deleteLater()
+
+
+def test_about_has_a_discreet_support_link(qgis_app):
+    from geoduck.ui.about_dialog import SPONSOR_URL
+
+    dialog = AboutDialog(None, None)
+    text = dialog.links.text()
+    assert SPONSOR_URL == "https://github.com/sponsors/eribertocz"
+    assert f'href="{SPONSOR_URL}"' in text and "Support GeoDuck" in text
+    assert text.index(SPONSOR_URL) > text.index("LICENSE")  # the last of the links
+    dialog.deleteLater()
